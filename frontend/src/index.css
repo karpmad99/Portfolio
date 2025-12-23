@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+/* Aged parchment background with subtle stains and worn edges */
+.parchment-bg {
+  background-color: #F5E8C7;
+  background-image:
+    radial-gradient(120px 80px at 10% 15%, rgba(0,0,0,0.06) 0%, transparent 60%),
+    radial-gradient(140px 100px at 90% 10%, rgba(0,0,0,0.05) 0%, transparent 60%),
+    radial-gradient(160px 120px at 20% 90%, rgba(0,0,0,0.04) 0%, transparent 60%),
+    radial-gradient(180px 140px at 80% 80%, rgba(0,0,0,0.04) 0%, transparent 60%),
+    linear-gradient(to bottom, rgba(0,0,0,0.06), rgba(0,0,0,0.0) 120px),
+    linear-gradient(to top, rgba(0,0,0,0.06), rgba(0,0,0,0.0) 120px);
+  background-blend-mode: multiply;
+}
+
+/* Dark fantasy global background (stone + vignette) */
+.df-bg {
+  background:
+    radial-gradient(60vw 40vh at 50% -10%, rgba(146, 110, 61, 0.12), transparent 60%),
+    radial-gradient(70vw 60vh at 10% 10%, rgba(255, 191, 105, 0.06), transparent 60%),
+    radial-gradient(70vw 60vh at 90% 20%, rgba(153, 132, 78, 0.07), transparent 60%),
+    linear-gradient(180deg, #0c0b10 0%, #0f0e15 40%, #0a0a10 100%);
+  position: relative;
+}
+.df-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(80vw 70vh at 50% 20%, rgba(0,0,0,0.45), transparent 60%),
+    radial-gradient(30vw 30vh at 10% 90%, rgba(0,0,0,0.35), transparent 60%),
+    radial-gradient(30vw 30vh at 90% 90%, rgba(0,0,0,0.35), transparent 60%);
+}
+
+/* Dark fantasy framed window with angular corners and inner glow */
+.df-window {
+  position: relative;
+  border: 1px solid rgba(140, 140, 160, 0.22);
+  border-radius: 0px;
+  background:
+    radial-gradient(1200px 300px at 50% 0%, rgba(100, 110, 140, 0.06), transparent 50%),
+    linear-gradient(180deg, rgba(30, 30, 40, 0.7), rgba(16, 16, 22, 0.8)),
+    #0b0b10;
+  box-shadow:
+    inset 0 0 0 1px rgba(200, 210, 240, 0.04),
+    inset 0 18px 60px -24px rgba(120, 130, 170, 0.12),
+    0 10px 30px -12px rgba(0,0,0,0.7);
+  padding: 1.25rem;
+}
+.df-window::before {
+  /* Outer angular frame */
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(120, 120, 140, 0.18);
+  background:
+    conic-gradient(from 0deg at 50% 50%, rgba(120, 130, 160, 0.08), rgba(120, 130, 160, 0.0) 25%, rgba(120, 130, 160, 0.08) 50%, rgba(120, 130, 160, 0.0) 75%, rgba(120, 130, 160, 0.08) 100%);
+  filter: drop-shadow(0 0 6px rgba(60, 70, 100, 0.14));
+  clip-path: polygon(
+    6% 0, 94% 0, 100% 16%, 100% 84%, 94% 100%, 6% 100%, 0 84%, 0 16%
+  );
+  border-radius: 14px;
+  pointer-events: none;
+}
+.df-window::after {
+  /* Inner vignette + subtle bevel */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 140% at 50% -10%, rgba(200, 210, 240, 0.08), transparent 35%),
+    radial-gradient(120% 120% at 50% 120%, rgba(0,0,0,0.6), transparent 40%);
+  pointer-events: none;
+}
+
+

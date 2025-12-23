@@ -1,0 +1,50 @@
+{
+  "default_name": "Karol Madejski",
+  "tab_name": "IMIĘ",
+  "tab_gender": "PŁEĆ",
+  "tab_portrait": "PORTRET",
+  "tab_skills": "UMIEJĘTNOŚCI",
+  "tab_classes": "KLASA",
+
+  "name": "Imię",
+  "gender": "Płeć",
+  "gender_male": "Mężczyzna",
+  "gender_female": "Kobieta",
+  "gender_locked_tooltip": "Lore Master Edition - Tylko mężczyźni 😏",
+  "portrait": "Portret",
+  "skills": "Umiejętności",
+  "skills_hint": "Wybierz dowolną liczbę umiejętności, kliknij aby zobaczyć opis po prawej.",
+  "classes": "Klasa",
+  "classes_hint": "Możesz wybrać kilka klas. Kliknij, aby wyświetlić opis po prawej.",
+  "summary": "Podsumowanie",
+
+  "download_pdf": "Pobierz PDF",
+  "download_json": "Pobierz JSON",
+  "back": "Wstecz",
+  "next": "Dalej",
+  "finish": "Zakończ",
+  "done": "Gotowe",
+
+  "pdf_title": "Wygenerowane Portfolio",
+
+  "detail_empty_title": "Szczegóły",
+  "detail_empty_text": "Kliknij umiejętność lub klasę, aby zobaczyć opis tutaj.",
+
+  "skill_React": "React — biblioteka do budowy interfejsów. Doświadczenie z komponentami, stanem i hookami.",
+  "skill_Node_js": "Node.js — backend w JavaScript/TypeScript, Express/Nest, REST API.",
+  "skill_TypeScript": "TypeScript — bezpieczne typowanie, czysty kod, refaktoryzacje bez bólu.",
+  "skill_Service_Help_Desk": "Service/Help Desk — wsparcie użytkowników, analiza zgłoszeń, szybkie rozwiązywanie problemów.",
+  "skill_Excel": "Excel — tabele przestawne, formuły, automatyzacje i raportowanie.",
+  "skill_AI": "AI — wykorzystywanie modeli do automatyzacji i usprawniania pracy.",
+
+  "class_Fullstack_Developer__Junior_": "Fullstack Developer (Junior) — łączy front‑end i back‑end, szybko uczy się i dostarcza.",
+  "class_Lore_Master": "Lore Master — mistrz narracji i dokumentacji, tworzy spójne światy i procesy."
+,
+  "class_Fullstack_Developer": "Fullstack Developer — łączy front‑end i back‑end, dostarcza całość funkcjonalności.",
+  "class_LORE_master": "LORE master — opiekun wiedzy i narracji, dba o spójność i historię projektu.",
+  "class_Help/Service_Desk": "Help/Service Desk — pierwsza linia wsparcia, diagnoza problemów i szybkie rozwiązania.",
+  "class_Prace_biurowe": "Prace biurowe — organizacja dokumentów, harmonogramów i procesów w zespole.",
+  "class_Moderator_treści": "Moderator treści — dba o jakość, bezpieczeństwo i zgodność publikowanych materiałów."
+}
+
+
