@@ -1,0 +1,81 @@
+export type Localized = { pl: string; en: string };
+
+export interface Project {
+	name: Localized;
+	description: Localized;
+	tech: string[];
+	status: Localized;
+	links: { label: string; href: string }[];
+}
+
+const same = (text: string): Localized => ({ pl: text, en: text });
+const WIP: Localized = { pl: 'W trakcie prac', en: 'In progress' };
+
+export const PROJECTS: Project[] = [
+	{
+		name: same('Pigoowa'),
+		description: {
+			pl: 'Aplikacja do leków i wizyt lekarskich: harmonogram dawek, historia przyjęć, szacowanie zapasu. Web (PWA) i Android z lokalnymi przypomnieniami. Testy jednostkowe, end-to-end i dostępności. Konta w Supabase z RLS działają na środowisku lokalnym. Android w przygotowaniu do publikacji w Google Play.',
+			en: 'Medication and doctor visit tracker: dose schedules, intake history, stock estimates. Web (PWA) and Android with local reminders. Unit, end-to-end and accessibility tests. Supabase accounts with RLS run on a local stack. Android release on Google Play in preparation.',
+		},
+		tech: ['React 19', 'TypeScript', 'Tailwind', 'TanStack Query', 'React Hook Form', 'Zod', 'Supabase', 'Capacitor', 'Vitest', 'Playwright'],
+		status: { pl: 'Działająca aplikacja', en: 'Live app' },
+		links: [
+			{ label: 'pigoowa.com.pl', href: 'https://pigoowa.com.pl/' },
+			{ label: 'GitHub', href: 'https://github.com/karpmad99/Pigoowa---Medication-Doctor-Visit-Tracker' },
+		],
+	},
+	{
+		name: same('Pizzeria Template Website'),
+		description: {
+			pl: 'Szablon strony dla gastronomii z panelem menu i godzin. Supabase Auth, uprawnienia w bazie (RLS) sprawdzane testami, zapis w jednej transakcji i aktualizacje na żywo (Realtime). CI w GitHub Actions, hosting na Vercel.',
+			en: 'Restaurant website template with a menu and opening hours admin panel. Supabase Auth, tested database permissions (RLS), single-transaction saves and live updates (Realtime). CI with GitHub Actions, hosted on Vercel.',
+		},
+		tech: ['React', 'TypeScript', 'Vite', 'Tailwind', 'Supabase', 'Vitest'],
+		status: { pl: 'Działające demo', en: 'Live demo' },
+		links: [
+			{ label: 'Demo', href: 'https://pizzeria-template-website.vercel.app/' },
+			{ label: 'GitHub', href: 'https://github.com/karpmad99/Pizzeria-Template-Website' },
+		],
+	},
+	{
+		name: { pl: 'Strona lokalnej pizzerii', en: 'Local pizzeria website' },
+		description: {
+			pl: 'Responsywna strona z menu, godzinami otwarcia, mapą po wyrażeniu zgody i prostym panelem edycji. Punkt wyjścia dla szablonu powyżej.',
+			en: 'Responsive site with a menu, opening hours, consent-gated map and a simple edit panel. The starting point for the template above.',
+		},
+		tech: ['HTML', 'JavaScript', 'Tailwind', 'Service Worker'],
+		status: { pl: 'Ukończona pierwsza wersja', en: 'First version done' },
+		links: [],
+	},
+	{
+		name: same('webRPG'),
+		description: {
+			pl: 'Przeglądarkowa gra RPG: postać, sklep, przygody, zadania i bestiariusz.',
+			en: 'Browser RPG with a character sheet, shop, adventures, quests and a bestiary.',
+		},
+		tech: ['React', 'JavaScript', 'Express', 'Tailwind'],
+		status: WIP,
+		links: [],
+	},
+	{
+		name: same('GuessForge'),
+		description: {
+			pl: 'Gry w zgadywanie dla fanów serii Gothic, z kontami użytkowników.',
+			en: 'Guessing games for fans of the Gothic series, with user accounts.',
+		},
+		tech: ['Python', 'JavaScript', 'MySQL'],
+		status: WIP,
+		links: [],
+	},
+	{
+		name: same('Bubble Dragon'),
+		description: {
+			pl: 'Gra platformowa z dziesięcioma poziomami i grafiką generowaną w kodzie.',
+			en: 'Platform game with ten levels and graphics generated in code.',
+		},
+		tech: ['TypeScript', 'Phaser 3', 'Vite'],
+		status: WIP,
+		links: [],
+	},
+];

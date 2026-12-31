@@ -4,9 +4,17 @@ import { getLanguage, setLanguage, t } from '@shared/i18n';
 import { Routes, Route, Link } from 'react-router-dom';
 import { Landing } from './pages/Landing';
 import { LoreMaster } from './pages/LoreMaster';
+import { Projects } from './pages/Projects';
+import { About } from './pages/About';
 
 export function App() {
-	const language = getLanguage();
+	// Stan w React wymusza ponowne renderowanie po zmianie języka.
+	const [language, setLanguageState] = React.useState(getLanguage());
+
+	const changeLanguage = (next: 'pl' | 'en') => {
+		setLanguage(next);
+		setLanguageState(next);
+	};
 
 	return (
 		<WindowLayout>
@@ -25,7 +33,7 @@ export function App() {
 					<select
 						className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm dark:bg-neutral-800 dark:border-white/10"
 						value={language}
-						onChange={(e) => setLanguage(e.target.value as 'pl' | 'en')}
+						onChange={(e) => changeLanguage(e.target.value as 'pl' | 'en')}
 						aria-label={t('common:language')}
 					>
 						<option value="pl">PL</option>
@@ -50,6 +58,8 @@ export function App() {
 			<Routes>
 				<Route path="/" element={<Landing />} />
 				<Route path="/lore-master" element={<LoreMaster />} />
+				<Route path="/projects" element={<Projects />} />
+				<Route path="/about" element={<About />} />
 			</Routes>
 		</WindowLayout>
 	);

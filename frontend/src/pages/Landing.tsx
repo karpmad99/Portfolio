@@ -1,11 +1,12 @@
 import React from 'react';
-import { t } from '@shared/i18n';
+import { getLanguage, t } from '@shared/i18n';
 import { PhotoSwap } from '../components/PhotoSwap';
 import { IconArrowDownTray, IconChevronRight, IconEnvelope, IconFolder, IconUser } from '../components/icons';
 import { Link } from 'react-router-dom';
+import { NavCard } from '../components/NavCard';
+import { PROFILE } from '../data/profile';
 
 export function Landing() {
-	const [selectedVariant, setSelectedVariant] = React.useState<'none' | 'top' | 'mid' | 'bot'>('none');
 	const [hoverVariant, setHoverVariant] = React.useState<null | 'top' | 'mid' | 'bot'>(null);
 
 	const [decoded, setDecoded] = React.useState<Record<string, boolean>>({});
@@ -40,7 +41,7 @@ export function Landing() {
 		});
 	}, [preloadAndDecode]);
 
-	const activeVariant = hoverVariant ?? selectedVariant;
+	const activeVariant = hoverVariant ?? 'none';
 	const imageSrc =
 		activeVariant === 'top'
 			? '/images/top-finger.png'
@@ -90,68 +91,14 @@ export function Landing() {
 						</div>
 
 						<nav className="grid gap-3">
-							<div
-								className="rounded-xl border border-gray-200/60 bg-white/70 p-1 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-soft dark:border-white/10 dark:bg-white/5"
-								onMouseEnter={() => setHoverVariant('top')}
-								onMouseLeave={() => setHoverVariant(null)}
-							>
-								<button
-									type="button"
-									className="group inline-flex w-full items-center justify-between rounded-lg px-3 py-2"
-									onClick={() => setSelectedVariant('top')}
-									aria-label="Top finger"
-								>
-									<span className="inline-flex items-center gap-3">
-										<span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-brand-50 text-brand-700 dark:bg-white/10 dark:text-white">
-											<IconFolder className="h-4 w-4" />
-										</span>
-										<span className="font-medium">{t('landing:btn_projects')}</span>
-									</span>
-									<IconChevronRight className="h-4 w-4 text-gray-400 transition-transform group-hover:translate-x-0.5" />
-								</button>
-							</div>
-							<div
-								className="rounded-xl border border-gray-200/60 bg-white/70 p-1 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-soft dark:border-white/10 dark:bg-white/5"
-								onMouseEnter={() => setHoverVariant('mid')}
-								onMouseLeave={() => setHoverVariant(null)}
-							>
-								<button
-									type="button"
-									className="group inline-flex w-full items-center justify-between rounded-lg px-3 py-2"
-									onClick={() => setSelectedVariant('mid')}
-									aria-label="Mid finger"
-								>
-									<span className="inline-flex items-center gap-3">
-										<span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-brand-50 text-brand-700 dark:bg-white/10 dark:text-white">
-											<IconUser className="h-4 w-4" />
-										</span>
-										<span className="font-medium">{t('landing:btn_about')}</span>
-									</span>
-									<IconChevronRight className="h-4 w-4 text-gray-400 transition-transform group-hover:translate-x-0.5" />
-								</button>
-							</div>
-							<div
-								className="rounded-xl border border-gray-200/60 bg-white/70 p-1 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-soft dark:border-white/10 dark:bg-white/5"
-								onMouseEnter={() => setHoverVariant('bot')}
-								onMouseLeave={() => setHoverVariant(null)}
-							>
-								<button
-									type="button"
-									className="group inline-flex w-full items-center justify-between rounded-lg px-3 py-2"
-									onClick={() => setSelectedVariant('bot')}
-									aria-label="Bot finger"
-								>
-									<span className="inline-flex items-center gap-3">
-										<span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-brand-50 text-brand-700 dark:bg-white/10 dark:text-white">
-											<IconEnvelope className="h-4 w-4" />
-										</span>
-										<span className="font-medium">{t('landing:btn_contact')}</span>
-									</span>
-									<IconChevronRight className="h-4 w-4 text-gray-400 transition-transform group-hover:translate-x-0.5" />
-								</button>
-							</div>
+							<NavCard to="/projects" label={t('landing:btn_projects')} icon={<IconFolder className="h-4 w-4" />} onHover={(on) => setHoverVariant(on ? 'top' : null)} />
+							<NavCard to="/about" label={t('landing:btn_about')} icon={<IconUser className="h-4 w-4" />} onHover={(on) => setHoverVariant(on ? 'mid' : null)} />
+							<NavCard to={PROFILE.github} label={t('landing:btn_contact')} icon={<IconEnvelope className="h-4 w-4" />} onHover={(on) => setHoverVariant(on ? 'bot' : null)} />
+							{PROFILE.hasCv && (
 							<a
-								href="/cv.pdf"
+								href={PROFILE.cv[getLanguage()]}
+								target="_blank"
+								rel="noopener"
 								className="group inline-flex items-center justify-between rounded-lg border border-indigo-200 bg-indigo-600 px-4 py-3 font-medium text-white shadow-soft transition hover:shadow-lg hover:bg-indigo-700 dark:border-indigo-500/20"
 								aria-label={t('landing:btn_cv')}
 							>
@@ -163,6 +110,7 @@ export function Landing() {
 								</span>
 								<IconChevronRight className="h-4 w-4 text-indigo-100 transition-transform group-hover:translate-x-0.5" />
 							</a>
+							)}
 							<Link
 								to="/lore-master"
 								className="group inline-flex items-center justify-between rounded-lg border border-amber-300 bg-amber-700 px-4 py-3 font-medium text-amber-50 shadow-soft transition hover:shadow-lg hover:bg-amber-800"
