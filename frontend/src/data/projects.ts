@@ -39,6 +39,16 @@ export const PROJECTS: Project[] = [
 		],
 	},
 	{
+		name: same('Bannerlord Roleplay'),
+		description: {
+			pl: 'Modyfikacja multiplayer do Mount & Blade II: Bannerlord, rozwijana na bazie Persistent Empires (AGPL-3.0); ok. 40% kodu to mój wkład. Dodane m.in. zamiana mowy na tekst (Whisper), wiki w grze, organizacje do roleplay i przeprawy między miejscami.',
+			en: 'Multiplayer mod for Mount & Blade II: Bannerlord, built on Persistent Empires (AGPL-3.0); about 40% of the code is my own. Added speech-to-text (Whisper), an in-game wiki, roleplay organizations and travel passages, among others.',
+		},
+		tech: ['C#', '.NET', 'MySQL / MariaDB', 'Whisper'],
+		status: WIP,
+		links: [],
+	},
+	{
 		name: { pl: 'Strona lokalnej pizzerii', en: 'Local pizzeria website' },
 		description: {
 			pl: 'Responsywna strona z menu, godzinami otwarcia, mapą po wyrażeniu zgody i prostym panelem edycji. Punkt wyjścia dla szablonu powyżej.',
