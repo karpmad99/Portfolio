@@ -47,3 +47,7 @@ npm run build
 Powodzenia z portfolio! 🎉
 
 
+
+### Hosting (Vercel)
+- Zaimportuj repozytorium, jako Root Directory zostaw katalog główny. Ustawienia builda są w `vercel.json`.
+- Backend nie jest wdrażany: strona go nie potrzebuje.
