@@ -84,17 +84,17 @@ export function Landing() {
 			<Embers color={color} />
 			{thread && <Thread {...thread} color={color} />}
 
-			<div className="relative z-10 grid min-h-[calc(100vh-8rem)] content-start items-start gap-5 py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
+			<div className="relative z-10 grid min-h-[calc(100vh-8rem)] content-start items-start gap-5 py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)]">
 				<div className="relative animate-fade-in md:col-start-1 md:row-start-2">
 					<div aria-hidden="true" className="photo-halo absolute inset-x-6 top-10 bottom-10 rounded-full" style={{ background: color }} />
 					<PointingPhoto ref={photoRef} pose={sideBySide ? pose : 'idle'} />
 				</div>
 
-				<div className="md:col-start-2 md:row-start-1 xl:col-span-2">
+				<div className="text-center md:col-span-2 md:row-start-1 xl:col-span-3">
 					<p className="mb-2 animate-slide-in-up font-cinzel text-sm tracking-widest text-gold">{t('landing:role')}</p>
 					<h2 className="headline mb-3 animate-slide-in-up font-cinzel text-4xl font-bold leading-tight sm:text-5xl">{t('landing:headline')}</h2>
-					<p className="mb-3 max-w-2xl animate-slide-in-up text-muted">{t('landing:subheadline')}</p>
-					<ul className="hidden flex-wrap gap-2 text-xs text-ink sm:flex">
+					<p className="mx-auto mb-3 max-w-2xl animate-slide-in-up text-muted">{t('landing:subheadline')}</p>
+					<ul className="hidden flex-wrap justify-center gap-2 text-xs text-ink sm:flex">
 						{STACK.map((name, index) => (
 							<li key={name} className="animate-slide-in-up border border-line px-2 py-1" style={{ animationDelay: `${150 + index * 80}ms` }}>{name}</li>
 						))}
@@ -108,7 +108,7 @@ export function Landing() {
 						{card('bannerlord', '03', '/bannerlord')}
 					</nav>
 
-					<div className="mt-6 flex flex-wrap gap-3">
+					<div className="mt-6 flex flex-wrap justify-center gap-3">
 						{PROFILE.hasCv && (
 							<a href={PROFILE.cv[getLanguage()]} target="_blank" rel="noopener" {...extra('cv')}>↓ {t('landing:btn_cv')}</a>
 						)}
