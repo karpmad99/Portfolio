@@ -4,7 +4,7 @@ import { AI_INTRO, AI_RULES } from '../data/about';
 export function About() {
 	const language = getLanguage();
 	return (
-		<main className="max-w-3xl py-6">
+		<main className="max-w-3xl animate-slide-in-up py-6">
 			<h2 className="mb-2 text-3xl font-bold">{t('landing:btn_about')}</h2>
 			<p className="mb-6 text-gray-600 dark:text-neutral-400">{t('landing:subheadline')}</p>
 			<h3 className="mb-2 text-xl font-semibold">{t('landing:ai_title')}</h3>

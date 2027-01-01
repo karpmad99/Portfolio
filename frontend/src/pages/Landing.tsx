@@ -1,138 +1,120 @@
 import React from 'react';
-import { getLanguage, t } from '@shared/i18n';
-import { PhotoSwap } from '../components/PhotoSwap';
-import { IconArrowDownTray, IconChevronRight, IconEnvelope, IconFolder, IconUser } from '../components/icons';
 import { Link } from 'react-router-dom';
+import { getLanguage, t } from '@shared/i18n';
 import { NavCard } from '../components/NavCard';
+import { ParticleCanvas } from '../components/ParticleCanvas';
+import { PointingPhoto, POSES, type Pose } from '../components/PointingPhoto';
+import { Thread } from '../components/Thread';
 import { PROFILE } from '../data/profile';
+import type { Point } from '../effects/sampleShape';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+
+type Scene = 'idle' | 'projects' | 'about' | 'contact' | 'cv' | 'lore';
+
+const SCENES: Record<Scene, { shape: string; color: string; pose: Pose }> = {
+	idle: { shape: 'KM', color: '#818cf8', pose: 'idle' },
+	projects: { shape: '{ }', color: '#22d3ee', pose: 'projects' },
+	about: { shape: 'AI', color: '#e879f9', pose: 'about' },
+	contact: { shape: '@', color: '#34d399', pose: 'contact' },
+	cv: { shape: 'CV', color: '#fbbf24', pose: 'idle' },
+	lore: { shape: '⚔', color: '#fb923c', pose: 'idle' },
+};
+
+const STACK = ['React', 'TypeScript', 'Supabase', 'Tailwind', 'AI'];
+const TOUR: Scene[] = ['idle', 'projects', 'about', 'contact'];
+
+/** Na ekranach dotykowych nie ma najechania, więc sceny zmieniają się same. */
+function useTour(enabled: boolean): Scene {
+	const [index, setIndex] = React.useState(0);
+	React.useEffect(() => {
+		if (!enabled) return;
+		const timer = window.setInterval(() => setIndex((current) => current + 1), 3500);
+		return () => window.clearInterval(timer);
+	}, [enabled]);
+	return enabled ? TOUR[index % TOUR.length]! : 'idle';
+}
 
 export function Landing() {
-	const [hoverVariant, setHoverVariant] = React.useState<null | 'top' | 'mid' | 'bot'>(null);
+	const [hovered, setHovered] = React.useState<{ scene: Scene; card?: HTMLElement } | null>(null);
+	const photoRef = React.useRef<HTMLDivElement>(null);
+	const stageRef = React.useRef<HTMLDivElement>(null);
+	const touch = useMediaQuery('(hover: none)');
+	const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+	const wide = useMediaQuery('(min-width: 1024px)');
+	const touring = useTour(touch && !reducedMotion);
+	const scene = hovered?.scene ?? touring;
+	const { shape, color, pose } = SCENES[scene];
 
-	const [decoded, setDecoded] = React.useState<Record<string, boolean>>({});
-	const markDecoded = React.useCallback((src: string) => {
-		setDecoded((m) => (m[src] ? m : { ...m, [src]: true }));
-	}, []);
-
-	const preloadAndDecode = React.useCallback(async (src: string) => {
-		if (!src || decoded[src]) return;
-		try {
-			const img = new Image();
-			(img as any).fetchPriority = 'low';
-			img.decoding = 'async';
-			img.src = src;
-			if ('decode' in img && typeof (img as HTMLImageElement).decode === 'function') {
-				await (img as HTMLImageElement).decode();
-			} else {
-				await new Promise<void>((resolve) => {
-					img.onload = () => resolve();
-					img.onerror = () => resolve();
-				});
-			}
-		} finally {
-			markDecoded(src);
-		}
-	}, [decoded, markDecoded]);
-
-	React.useEffect(() => {
-		const all = ['/images/no-finger.png', '/images/top-finger.png', '/images/mid-finger.png', '/images/bot-finger.png'];
-		all.forEach((s) => {
-			void preloadAndDecode(s);
-		});
-	}, [preloadAndDecode]);
-
-	const activeVariant = hoverVariant ?? 'none';
-	const imageSrc =
-		activeVariant === 'top'
-			? '/images/top-finger.png'
-			: activeVariant === 'mid'
-			? '/images/mid-finger.png'
-			: activeVariant === 'bot'
-			? '/images/bot-finger.png'
-			: '/images/no-finger.png';
-
-	const [displayedSrc, setDisplayedSrc] = React.useState<string>('/images/no-finger.png');
-	React.useEffect(() => {
-		let isActive = true;
-		if (decoded[imageSrc]) {
-			setDisplayedSrc(imageSrc);
-		} else {
-			void preloadAndDecode(imageSrc).then(() => {
-				if (isActive) setDisplayedSrc(imageSrc);
-			});
-		}
-		return () => {
-			isActive = false;
+	const thread = ((): { from: Point; to: Point } | null => {
+		const tip = POSES[pose].tip;
+		const photo = photoRef.current?.getBoundingClientRect();
+		const card = hovered?.card?.getBoundingClientRect();
+		if (!wide || !tip || !photo || !card) return null;
+		return {
+			from: { x: photo.left + photo.width * tip.x, y: photo.top + photo.height * tip.y },
+			to: { x: card.left, y: card.top + card.height / 2 },
 		};
-	}, [imageSrc, decoded, preloadAndDecode]);
+	})();
+
+	const activate = (next: Scene) => (card: HTMLElement) => setHovered({ scene: next, card });
+	const deactivate = () => setHovered(null);
+	const card = (name: 'projects' | 'about' | 'contact', number: string, to: string) => (
+		<NavCard
+			to={to}
+			number={number}
+			label={t(`landing:btn_${name}`)}
+			hint={t(`landing:hint_${name}`)}
+			color={SCENES[name].color}
+			active={scene === name}
+			onActivate={activate(name)}
+			onDeactivate={deactivate}
+		/>
+	);
+	const extra = (name: 'cv' | 'lore') => ({
+		onPointerEnter: () => setHovered({ scene: name }),
+		onPointerLeave: deactivate,
+		onFocus: () => setHovered({ scene: name }),
+		onBlur: deactivate,
+		style: { '--accent': SCENES[name].color } as React.CSSProperties,
+		className: 'chip rounded-full border border-black/15 dark:border-white/15 px-5 py-2 text-sm font-semibold text-neutral-700 dark:text-neutral-200',
+	});
 
 	return (
-		<main className="relative min-h-screen flex items-center justify-center px-4 py-12">
-			<div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-indigo-50 to-white dark:from-neutral-900 dark:to-neutral-950" />
-			<div className="w-full max-w-7xl rounded-2xl border border-gray-200/60 bg-white/70 shadow-soft backdrop-blur dark:border-white/10 dark:bg-white/5 transform origin-center scale-90 -translate-y-2 md:-translate-y-4">
-				<div className="grid items-stretch gap-0 lg:grid-cols-2 p-0">
-					<section className="relative h-[32vh] md:h-[48vh] lg:h-[56vh] overflow-hidden rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none">
-						<PhotoSwap
-							src={displayedSrc}
-							alt=""
-							className="h-full w-full"
-							imgClassName="absolute inset-0 h-full w-full object-cover"
-						/>
-					</section>
+		<main className="relative py-8">
+			<ParticleCanvas text={shape} color={color} stageRef={stageRef} />
+			{thread && <Thread {...thread} color={color} />}
 
-					<section className="flex flex-col gap-6 p-6 md:p-8 pb-0">
-						<div className="space-y-2">
-							<h2 className="text-3xl font-bold tracking-tight">
-								<span className="bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent dark:from-white dark:to-neutral-400 animate-slide-in-right">
-									{t('landing:headline')}
-								</span>
-							</h2>
-							<p className="text-gray-600 dark:text-neutral-400 animate-slide-in-up" style={{ animationDelay: '120ms' }}>{t('landing:subheadline')}</p>
-						</div>
-
-						<nav className="grid gap-3">
-							<NavCard to="/projects" label={t('landing:btn_projects')} icon={<IconFolder className="h-4 w-4" />} onHover={(on) => setHoverVariant(on ? 'top' : null)} />
-							<NavCard to="/about" label={t('landing:btn_about')} icon={<IconUser className="h-4 w-4" />} onHover={(on) => setHoverVariant(on ? 'mid' : null)} />
-							<NavCard to={PROFILE.github} label={t('landing:btn_contact')} icon={<IconEnvelope className="h-4 w-4" />} onHover={(on) => setHoverVariant(on ? 'bot' : null)} />
-							{PROFILE.hasCv && (
-							<a
-								href={PROFILE.cv[getLanguage()]}
-								target="_blank"
-								rel="noopener"
-								className="group inline-flex items-center justify-between rounded-lg border border-indigo-200 bg-indigo-600 px-4 py-3 font-medium text-white shadow-soft transition hover:shadow-lg hover:bg-indigo-700 dark:border-indigo-500/20"
-								aria-label={t('landing:btn_cv')}
-							>
-								<span className="inline-flex items-center gap-3">
-									<span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/20">
-										<IconArrowDownTray className="h-4 w-4" />
-									</span>
-									<span>{t('landing:btn_cv')}</span>
-								</span>
-								<IconChevronRight className="h-4 w-4 text-indigo-100 transition-transform group-hover:translate-x-0.5" />
-							</a>
-							)}
-							<Link
-								to="/lore-master"
-								className="group inline-flex items-center justify-between rounded-lg border border-amber-300 bg-amber-700 px-4 py-3 font-medium text-amber-50 shadow-soft transition hover:shadow-lg hover:bg-amber-800"
-								aria-label={t('landing:btn_builder')}
-							>
-								<span className="inline-flex items-center gap-3">
-									<span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-amber-900/40">
-										{/* simple rune icon */}
-										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-											<path d="M12 2 4 6v12l8 4 8-4V6l-8-4Zm0 2.2 5.8 2.9v9.8L12 19.8 6.2 16.9V7.1L12 4.2Z" />
-										</svg>
-									</span>
-									<span>{t('landing:btn_builder')}</span>
-								</span>
-								<IconChevronRight className="h-4 w-4 text-amber-200 transition-transform group-hover:translate-x-0.5" />
-							</Link>
-						</nav>
-					</section>
+			<div className="relative z-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
+				<div className="relative animate-fade-in">
+					<div aria-hidden="true" className="photo-halo absolute inset-x-6 top-10 bottom-10 rounded-full" style={{ background: color }} />
+					<PointingPhoto ref={photoRef} pose={pose} />
 				</div>
+
+				<section>
+					<h2 className="headline mb-3 animate-slide-in-up text-5xl font-extrabold leading-tight">{t('landing:headline')}</h2>
+					<p className="mb-4 animate-slide-in-up text-neutral-600 dark:text-neutral-400">{t('landing:subheadline')}</p>
+					<ul className="mb-8 flex flex-wrap gap-2 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+						{STACK.map((name, index) => (
+							<li key={name} className="animate-slide-in-up rounded-md border border-black/10 dark:border-white/10 px-2 py-1" style={{ animationDelay: `${150 + index * 80}ms` }}>{name}</li>
+						))}
+					</ul>
+
+					<nav className="grid gap-4">
+						{card('projects', '01', '/projects')}
+						{card('about', '02', '/about')}
+						{card('contact', '03', PROFILE.github)}
+					</nav>
+
+					<div className="mt-6 flex flex-wrap gap-3">
+						{PROFILE.hasCv && (
+							<a href={PROFILE.cv[getLanguage()]} target="_blank" rel="noopener" {...extra('cv')}>↓ {t('landing:btn_cv')}</a>
+						)}
+						<Link to="/lore-master" {...extra('lore')}>⚔ {t('landing:btn_builder')}</Link>
+					</div>
+				</section>
+
+				<div ref={stageRef} aria-hidden="true" className="order-first h-40 lg:order-none lg:aspect-square lg:h-auto" />
 			</div>
 		</main>
 	);
 }
-
-

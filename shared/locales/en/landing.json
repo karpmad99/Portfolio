@@ -6,5 +6,8 @@
   "btn_contact": "Contact",
   "btn_cv": "Download CV",
   "btn_builder": "Character Builder (Lore Master)",
-  "ai_title": "How I work with AI"
+  "ai_title": "How I work with AI",
+  "hint_projects": "Apps, websites and games",
+  "hint_about": "How I work with AI",
+  "hint_contact": "Find me on GitHub"
 }

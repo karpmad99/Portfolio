@@ -82,3 +82,63 @@ html, body, #root {
 }
 
 
+
+/* --- Efekty strony głównej i kart --- */
+.tilt {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 150ms ease-out, border-color 250ms, box-shadow 250ms;
+}
+.tilt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms;
+  background: radial-gradient(260px circle at var(--x) var(--y), color-mix(in srgb, var(--accent, #818cf8) 28%, transparent), transparent 70%);
+}
+.tilt:hover, .tilt:focus-visible {
+  border-color: var(--accent, #818cf8);
+  box-shadow: 0 0 35px -8px var(--accent, #818cf8);
+}
+.tilt:hover::before, .tilt:focus-visible::before { opacity: 1; }
+
+.chip { transition: color 200ms, border-color 200ms, box-shadow 200ms, transform 200ms; }
+.chip:hover, .chip:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px -6px var(--accent);
+  transform: translateY(-2px);
+}
+
+.headline {
+  background: linear-gradient(100deg, #fff 20%, #a5b4fc 40%, #e879f9 55%, #fff 75%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html:not(.dark) .headline { background-image: linear-gradient(100deg, #171717 20%, #4f46e5 40%, #c026d3 55%, #171717 75%); }
+.photo-halo { filter: blur(80px); opacity: 0.4; transition: background 400ms; }
+.photo-fade { mask-image: linear-gradient(to bottom, #000 75%, transparent); }
+
+.thread-draw { stroke-dasharray: 1; animation: thread-draw 350ms ease-out both; }
+.thread-pulse { stroke-dasharray: 0.08 0.92; animation: thread-pulse 900ms linear infinite; }
+.thread-spark { animation: thread-spark 700ms ease-in-out infinite alternate; }
+
+@keyframes thread-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes thread-pulse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes thread-spark { from { opacity: 0.4; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .headline { animation: shine 6s linear infinite; }
+}
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt { transform: none; }
+  .thread-draw, .thread-pulse, .thread-spark { animation: none; }
+}
