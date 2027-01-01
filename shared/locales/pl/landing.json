@@ -1,6 +1,6 @@
 {
   "headline": "Nazywam się Karol",
-  "subheadline": "Buduję aplikacje webowe i mody do gier, a AI jest częścią mojego codziennego warsztatu.",
+  "subheadline": "Buduję aplikacje webowe i mody do gier. Jestem fanem gier RPG, takich jak Gothic, Wiedźmin czy Bannerlord, a AI jest częścią mojego codziennego warsztatu.",
   "btn_projects": "Projekty",
   "btn_about": "O mnie",
   "btn_cv": "Pobierz CV",
@@ -9,7 +9,7 @@
   "hint_about": "Jak pracuję z AI",
   "role": "Frontend · React · TypeScript · Supabase",
   "btn_bannerlord": "Modding",
-  "hint_bannerlord": "Mój mod do Bannerlorda",
+  "hint_bannerlord": "Mody do Bannerlorda i Gothica",
   "btn_github": "GitHub",
   "featured": "Wybrane projekty",
   "all_projects": "Wszystkie projekty",

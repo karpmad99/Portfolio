@@ -3,7 +3,7 @@ import { getLanguage, t } from '@shared/i18n';
 import { HomeSections } from '../components/HomeSections';
 import { NavCard } from '../components/NavCard';
 import { Embers } from '../components/Embers';
-import { PixelArt, type SpriteName } from '../components/PixelArt';
+import { Emblem, type EmblemName } from '../components/Emblem';
 import { PointingPhoto, POSES, type Pose } from '../components/PointingPhoto';
 import { Thread } from '../components/Thread';
 import { PROFILE } from '../data/profile';
@@ -12,12 +12,12 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 
 type Scene = 'idle' | 'projects' | 'bannerlord' | 'about' | 'github' | 'cv';
 
-const SCENES: Record<Scene, { sigil: SpriteName; color: string; pose: Pose }> = {
-	idle: { sigil: 'campfire', color: '#d9a441', pose: 'idle' },
+const SCENES: Record<Scene, { sigil: EmblemName; color: string; pose: Pose }> = {
+	idle: { sigil: 'sword', color: '#d9a441', pose: 'idle' },
 	about: { sigil: 'book', color: '#8fb573', pose: 'up' },
-	projects: { sigil: 'chest', color: '#e8bd62', pose: 'mid' },
+	projects: { sigil: 'map', color: '#e8bd62', pose: 'mid' },
 	bannerlord: { sigil: 'anvil', color: '#e0662f', pose: 'down' },
-	github: { sigil: 'owl', color: '#9db4c8', pose: 'idle' },
+	github: { sigil: 'raven', color: '#9db4c8', pose: 'idle' },
 	cv: { sigil: 'scroll', color: '#d9a441', pose: 'idle' },
 };
 
@@ -117,7 +117,7 @@ export function Landing() {
 				</div>
 
 				<div aria-hidden="true" className="hidden aspect-square xl:col-start-3 xl:row-start-2 xl:block">
-					<PixelArt name={sigil} color={color} />
+					<Emblem name={sigil} color={color} />
 				</div>
 			</div>
 

@@ -1,6 +1,6 @@
 {
   "headline": "My name is Karol",
-  "subheadline": "I build web apps and game mods, with AI as part of my everyday toolkit.",
+  "subheadline": "I build web apps and game mods. I am a fan of RPGs such as Gothic, The Witcher and Bannerlord, and AI is part of my everyday toolkit.",
   "btn_projects": "Projects",
   "btn_about": "About",
   "btn_cv": "Download CV",
@@ -9,7 +9,7 @@
   "hint_about": "How I work with AI",
   "role": "Frontend · React · TypeScript · Supabase",
   "btn_bannerlord": "Modding",
-  "hint_bannerlord": "My Bannerlord mod",
+  "hint_bannerlord": "Bannerlord and Gothic mods",
   "btn_github": "GitHub",
   "featured": "Featured projects",
   "all_projects": "All projects",

@@ -148,7 +148,6 @@ html, body, #root {
 .chip:hover, .chip:focus-visible { border-color: var(--accent); box-shadow: 0 0 24px -6px var(--accent); transform: translateY(-2px); }
 
 .photo-halo { filter: blur(90px); opacity: 0.35; transition: background 400ms; }
-.ground-shadow { border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent); }
 
 .thread-draw { stroke-dasharray: 1; animation: thread-draw 350ms ease-out both; }
 .thread-pulse { stroke-dasharray: 0.02 0.14; animation: thread-pulse 900ms linear infinite; }
@@ -178,7 +177,7 @@ html, body, #root {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .quest, .quest::after { transition: none; }
-  .pixel-bob, .pixel-frame, .thread-draw, .thread-pulse, .thread-spark, .wave-on span, .caret, .codex[open], .portal, .marquee-track { animation: none; }
+  .thread-draw, .thread-pulse, .thread-spark, .wave-on span, .caret, .codex[open], .portal, .marquee-track { animation: none; }
 }
 
 /* --- Tytuł strony --- */
@@ -201,13 +200,8 @@ html, body, #root {
   .brand:hover .brand-letter, .brand:focus-visible .brand-letter, .brand:hover .brand-spark, .brand:focus-visible .brand-spark { animation: none; }
 }
 
-/* --- Pixel art: klatki i kołysanie skokami, jak w starych grach --- */
-.pixel-frame { animation: flip 500ms steps(1) infinite; }
-.pixel-frame + .pixel-frame { animation-delay: -250ms; }
-.pixel-bob { animation: bob 1s steps(2) infinite alternate; }
-@keyframes flip { 0% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes bob { to { transform: translateY(-6px); } }
+/* --- Emblemat na stronie głównej --- */
+.emblem-ring { transform-origin: 50% 50%; animation: turn 90s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .pixel-frame, .pixel-bob { animation: none; }
-  .pixel-frame + .pixel-frame { display: none; }
+  .emblem-ring { animation: none; }
 }

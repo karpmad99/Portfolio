@@ -42,6 +42,16 @@ export const PROJECTS: Project[] = [
 		],
 	},
 	{
+		name: same('Gothic Roleplay'),
+		description: {
+			pl: 'Skrypty na serwer roleplay do Gothica pod platformę Gothic Together, tworzone zespołowo. Uczyłem się na nim Reacta i TypeScriptu pod okiem bardziej doświadczonych kolegów. Moje m.in.: lista animacji z wyszukiwarką i ulubionymi, narzędzia administratora oraz rozwój postaci zapisywany w bazie.',
+			en: 'Team-built scripts for a Gothic roleplay server on the Gothic Together platform. I learned React and TypeScript on it, guided by more experienced colleagues. My parts include the animation list with search and favourites, admin tools and character progression saved to the database.',
+		},
+		tech: ['TypeScript', 'React', 'Tailwind', 'Prisma', 'PostgreSQL', 'Zod'],
+		status: { pl: 'Projekt zespołowy', en: 'Team project' },
+		links: [{ label: 'Modding', href: '/bannerlord' }],
+	},
+	{
 		name: same('Bannerlord Roleplay'),
 		description: {
 			pl: 'Modyfikacja multiplayer do Mount & Blade II: Bannerlord, rozwijana na bazie Persistent Empires (AGPL-3.0); ok. 40% kodu to mój wkład. Dodane m.in. zamiana mowy na tekst (Whisper), wiki w grze, organizacje do roleplay i przeprawy między miejscami.',
@@ -79,6 +89,17 @@ export const PROJECTS: Project[] = [
 			en: 'Guessing games for fans of the Gothic series, with user accounts.',
 		},
 		tech: ['Python', 'JavaScript', 'MySQL'],
+		status: PAUSED,
+		side: true,
+		links: [],
+	},
+	{
+		name: same('Social Login'),
+		description: {
+			pl: 'Aplikacja webowa z logowaniem przez Discorda (OAuth2) i panelem postaci.',
+			en: 'Web app with Discord (OAuth2) sign-in and a character dashboard.',
+		},
+		tech: ['Java', 'Spring Boot', 'Spring Security'],
 		status: PAUSED,
 		side: true,
 		links: [],
