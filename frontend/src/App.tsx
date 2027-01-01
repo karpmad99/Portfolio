@@ -3,7 +3,7 @@ import { WindowLayout } from './layout/WindowLayout.styled';
 import { getLanguage, setLanguage, t } from '@shared/i18n';
 import { Routes, Route, Link } from 'react-router-dom';
 import { Landing } from './pages/Landing';
-import { LoreMaster } from './pages/LoreMaster';
+import { Bannerlord } from './pages/Bannerlord';
 import { Projects } from './pages/Projects';
 import { About } from './pages/About';
 
@@ -57,7 +57,7 @@ export function App() {
 
 			<Routes>
 				<Route path="/" element={<Landing />} />
-				<Route path="/lore-master" element={<LoreMaster />} />
+				<Route path="/bannerlord" element={<Bannerlord />} />
 				<Route path="/projects" element={<Projects />} />
 				<Route path="/about" element={<About />} />
 			</Routes>

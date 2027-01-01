@@ -5,6 +5,8 @@ export interface Point {
 
 /** Rysuje napis poza ekranem i zwraca punkty leżące na jego pikselach (środek = 0,0). */
 export function sampleShape(text: string, size: number, gap = 4): Point[] {
+	// Okno bywa chwilowo zerowe (karta w tle), a getImageData rzuca wtedy wyjątek.
+	if (!text || size < 1) return [];
 	const canvas = document.createElement('canvas');
 	canvas.width = canvas.height = size;
 	const ctx = canvas.getContext('2d', { willReadFrequently: true });

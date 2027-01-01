@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
 		},
 		tech: ['C#', '.NET', 'MySQL / MariaDB', 'Whisper'],
 		status: WIP,
-		links: [],
+		links: [{ label: 'Demo', href: '/bannerlord' }],
 	},
 	{
 		name: { pl: 'Strona lokalnej pizzerii', en: 'Local pizzeria website' },

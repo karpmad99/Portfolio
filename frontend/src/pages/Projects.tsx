@@ -1,8 +1,9 @@
 import { getLanguage, t } from '@shared/i18n';
+import { Link } from 'react-router-dom';
 import { PROJECTS, type Project } from '../data/projects';
 import { resetPointer, trackPointer } from '../effects/tilt';
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
 	const language = getLanguage();
 	return (
 		<div className="animate-slide-in-up" style={{ animationDelay: `${index * 90}ms` }}>
@@ -19,7 +20,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 			</ul>
 			{project.links.length > 0 && (
 				<p className="mt-auto flex gap-4 font-medium">
-					{project.links.map((link) => (
+					{project.links.map((link) => link.href.startsWith('/') ? (
+					<Link key={link.href} to={link.href} className="relative underline">
+						{link.label}
+					</Link>
+				) : (
 						<a key={link.href} href={link.href} target="_blank" rel="noopener" className="relative underline">{link.label}</a>
 					))}
 				</p>

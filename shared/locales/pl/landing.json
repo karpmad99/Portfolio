@@ -1,13 +1,20 @@
 {
   "headline": "Nazywam się Karol",
-  "subheadline": "Pasjonat informatyki, gier i nie tylko.",
+  "subheadline": "Buduję aplikacje webowe i mody do gier, a AI jest częścią mojego codziennego warsztatu.",
   "btn_projects": "Projekty",
   "btn_about": "O mnie",
-  "btn_contact": "Kontakt",
   "btn_cv": "Pobierz CV",
-  "btn_builder": "Kreator postaci (Lore Master)",
   "ai_title": "Jak pracuję z AI",
   "hint_projects": "Aplikacje, strony i gry",
   "hint_about": "Jak pracuję z AI",
-  "hint_contact": "Znajdź mnie na GitHubie"
+  "role": "Frontend · React · TypeScript · Supabase",
+  "btn_bannerlord": "Bannerlord",
+  "hint_bannerlord": "Grywalne demo moich funkcji",
+  "btn_github": "GitHub",
+  "featured": "Wybrane projekty",
+  "all_projects": "Wszystkie projekty",
+  "how": "Jak pracuję",
+  "contact_title": "Porozmawiajmy",
+  "contact_text": "Kod znajdziesz na GitHubie, a dane kontaktowe w CV.",
+  "scroll": "przewiń"
 }

@@ -16,6 +16,16 @@ export function ParticleCanvas({ text, color, stageRef }: Props) {
 	const [size, setSize] = React.useState({ width: window.innerWidth, height: window.innerHeight });
 	const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
+	// Cząsteczki gasną, gdy przewijamy do treści, żeby nie przeszkadzały w czytaniu.
+	React.useEffect(() => {
+		const onScroll = () => {
+			const opacity = Math.max(0.12, 1 - window.scrollY / (window.innerHeight * 0.6));
+			if (canvasRef.current) canvasRef.current.style.opacity = String(opacity);
+		};
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	}, []);
+
 	React.useEffect(() => {
 		const onResize = () => setSize({ width: window.innerWidth, height: window.innerHeight });
 		window.addEventListener('resize', onResize);

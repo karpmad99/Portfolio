@@ -2,22 +2,19 @@ import plCommon from '../../locales/pl/common.json';
 import enCommon from '../../locales/en/common.json';
 import plLanding from '../../locales/pl/landing.json';
 import enLanding from '../../locales/en/landing.json';
-import plBuilder from '../../locales/pl/builder.json';
-import enBuilder from '../../locales/en/builder.json';
 
 type LanguageCode = 'pl' | 'en';
 
-type TranslationNamespace = 'common' | 'landing' | 'builder';
+type TranslationNamespace = 'common' | 'landing';
 
 type TranslationData = {
 	common: Record<string, string>;
 	landing: Record<string, string>;
-	builder: Record<string, string>;
 };
 
 const translationsByLanguage: Record<LanguageCode, TranslationData> = {
-	pl: { common: plCommon, landing: plLanding, builder: plBuilder },
-	en: { common: enCommon, landing: enLanding, builder: enBuilder }
+	pl: { common: plCommon, landing: plLanding },
+	en: { common: enCommon, landing: enLanding }
 };
 
 let currentLanguage: LanguageCode = 'pl';
