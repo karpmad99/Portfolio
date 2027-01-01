@@ -10,6 +10,15 @@ export const GOTHIC = {
 	),
 };
 
+export const HISTORY = {
+	text: both(
+		'Wcześniej przez lata pracowałem nad serwerami Gothica na innych platformach. Na Historii Kolonii 3, przy której pracowałem, zapełniliśmy wszystkie 255 miejsc.',
+		'Before that I spent years working on Gothic servers on other platforms. On Historia Kolonii 3, which I worked on, we filled all 255 player slots.',
+	),
+	link: both('Artykuł o Historii Kolonii w GRY-Online', 'Article about Historia Kolonii on GRY-Online (in Polish)'),
+	href: 'https://www.gry-online.pl/newsroom/gothic-2-online-historia-kolonii-to-nowy-raj-dla-fanow-gorniczej/z5227d6',
+};
+
 export const ANIMS = {
 	title: both('Lista animacji', 'Animation list'),
 	text: both(

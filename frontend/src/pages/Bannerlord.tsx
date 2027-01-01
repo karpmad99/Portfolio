@@ -6,7 +6,7 @@ import { AnimList } from '../components/gothic/AnimList';
 import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { INTRO } from '../data/bannerlord';
-import { GOTHIC, GOTHIC_FEATURES } from '../data/gothic';
+import { GOTHIC, GOTHIC_FEATURES, HISTORY } from '../data/gothic';
 
 export function Bannerlord() {
 	const lang = getLanguage();
@@ -28,6 +28,8 @@ export function Bannerlord() {
 			<header className="mt-16 max-w-3xl">
 				<h2 className="font-cinzel text-3xl font-bold sm:text-4xl">{GOTHIC.title}</h2>
 				<p className="mt-4 text-lg text-muted">{GOTHIC.lead[lang]}</p>
+				<p className="mt-3 text-muted">{HISTORY.text[lang]}</p>
+				<a href={HISTORY.href} target="_blank" rel="noopener" className="mt-2 inline-block underline decoration-gold underline-offset-4">{HISTORY.link[lang]} ↗</a>
 			</header>
 
 			<div className="mt-8 grid gap-5 lg:grid-cols-2">

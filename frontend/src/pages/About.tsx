@@ -1,6 +1,6 @@
 import { getLanguage, t } from '@shared/i18n';
 import { Link } from 'react-router-dom';
-import { AI_INTRO, AI_RULES } from '../data/about';
+import { AI_INTRO, AI_RULES, COLONY } from '../data/about';
 import { PROFILE } from '../data/profile';
 import { MAIN_PROJECTS } from '../data/projects';
 
@@ -32,6 +32,13 @@ export function About() {
 					<p className="mb-3">{AI_INTRO[language]}</p>
 					<ul className="list-disc space-y-1 pl-5 marker:text-gold">
 						{AI_RULES.map((rule) => <li key={rule.en}>{rule[language]}</li>)}
+					</ul>
+				</section>
+				<section>
+					<h3 className={heading}>{COLONY.title[language]}</h3>
+					<p className="mb-3">{COLONY.text[language]}</p>
+					<ul className="list-disc space-y-1 pl-5 marker:text-gold">
+						{COLONY.lessons.map((lesson) => <li key={lesson.en}>{lesson[language]}</li>)}
 					</ul>
 				</section>
 				<section>

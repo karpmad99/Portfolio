@@ -40,7 +40,7 @@ export function Landing() {
 	const photoRef = React.useRef<HTMLDivElement>(null);
 	const touch = useMediaQuery('(hover: none)');
 	const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-	// Nić potrzebuje zdjęcia obok zakładek.
+	// Wskazywanie i nić mają sens tylko, gdy zdjęcie stoi obok zakładek.
 	const sideBySide = useMediaQuery('(min-width: 768px)');
 	const touring = useTour(touch && !reducedMotion);
 	const scene = hovered?.scene ?? touring;
@@ -87,7 +87,7 @@ export function Landing() {
 			<div className="relative z-10 grid min-h-[calc(100vh-8rem)] content-center items-start gap-8 py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
 				<div className="relative animate-fade-in md:col-start-1 md:row-start-2">
 					<div aria-hidden="true" className="photo-halo absolute inset-x-6 top-10 bottom-10 rounded-full" style={{ background: color }} />
-					<PointingPhoto ref={photoRef} pose={pose} />
+					<PointingPhoto ref={photoRef} pose={sideBySide ? pose : 'idle'} />
 				</div>
 
 				<div className="md:col-start-2 md:row-start-1">

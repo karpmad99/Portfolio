@@ -49,7 +49,10 @@ export const PROJECTS: Project[] = [
 		},
 		tech: ['TypeScript', 'React', 'Tailwind', 'Prisma', 'PostgreSQL', 'Zod'],
 		status: { pl: 'Projekt zespołowy', en: 'Team project' },
-		links: [{ label: 'Modding', href: '/bannerlord' }],
+		links: [
+			{ label: 'Gothic Together', href: 'https://gothictogether.com/' },
+			{ label: 'Modding', href: '/bannerlord' },
+		],
 	},
 	{
 		name: same('Bannerlord Roleplay'),
