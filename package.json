@@ -16,7 +16,8 @@
     "build": "npm run build -w shared && npm run build -w backend && npm run build -w frontend",
     "typecheck": "npm run typecheck -w shared && npm run typecheck -w backend && npm run typecheck -w frontend",
     "clean": "rimraf frontend/dist backend/dist shared/dist",
-    "prepare": "echo \"Ready\""
+    "prepare": "echo \"Ready\"",
+    "test": "npm run test -w frontend"
   },
   "devDependencies": {
     "concurrently": "^9.0.1",
@@ -26,5 +27,3 @@
     "node": ">=18.0.0"
   }
 }
-
-
