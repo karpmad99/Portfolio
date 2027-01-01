@@ -3,7 +3,7 @@ import { getLanguage, t } from '@shared/i18n';
 import { HomeSections } from '../components/HomeSections';
 import { NavCard } from '../components/NavCard';
 import { Embers } from '../components/Embers';
-import { Emblem, type EmblemName } from '../components/Emblem';
+import { Portal, type SummonName } from '../components/Portal';
 import { PointingPhoto, POSES, type Pose } from '../components/PointingPhoto';
 import { Thread } from '../components/Thread';
 import { PROFILE } from '../data/profile';
@@ -12,13 +12,13 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 
 type Scene = 'idle' | 'projects' | 'bannerlord' | 'about' | 'github' | 'cv';
 
-const SCENES: Record<Scene, { sigil: EmblemName; color: string; pose: Pose }> = {
-	idle: { sigil: 'sword', color: '#d9a441', pose: 'idle' },
-	about: { sigil: 'book', color: '#8fb573', pose: 'up' },
-	projects: { sigil: 'map', color: '#e8bd62', pose: 'mid' },
-	bannerlord: { sigil: 'anvil', color: '#e0662f', pose: 'down' },
-	github: { sigil: 'raven', color: '#9db4c8', pose: 'idle' },
-	cv: { sigil: 'scroll', color: '#d9a441', pose: 'idle' },
+const SCENES: Record<Scene, { summon: SummonName | null; color: string; pose: Pose }> = {
+	idle: { summon: null, color: '#d9a441', pose: 'idle' },
+	about: { summon: 'avatar', color: '#8fb573', pose: 'up' },
+	projects: { summon: 'book', color: '#e8bd62', pose: 'mid' },
+	bannerlord: { summon: 'anvil', color: '#e0662f', pose: 'down' },
+	github: { summon: 'raven', color: '#9db4c8', pose: 'idle' },
+	cv: { summon: 'scroll', color: '#d9a441', pose: 'idle' },
 };
 
 const STACK = ['React', 'TypeScript', 'Supabase', 'Tailwind', 'AI'];
@@ -44,7 +44,7 @@ export function Landing() {
 	const sideBySide = useMediaQuery('(min-width: 768px)');
 	const touring = useTour(touch && !reducedMotion);
 	const scene = hovered?.scene ?? touring;
-	const { sigil, color, pose } = SCENES[scene];
+	const { summon, color, pose } = SCENES[scene];
 
 	const thread = ((): { from: Point; to: Point } | null => {
 		const tip = POSES[pose].tip;
@@ -84,17 +84,17 @@ export function Landing() {
 			<Embers color={color} />
 			{thread && <Thread {...thread} color={color} />}
 
-			<div className="relative z-10 grid min-h-[calc(100vh-8rem)] content-center items-start gap-8 py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
+			<div className="relative z-10 grid min-h-[calc(100vh-8rem)] content-start items-start gap-5 py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
 				<div className="relative animate-fade-in md:col-start-1 md:row-start-2">
 					<div aria-hidden="true" className="photo-halo absolute inset-x-6 top-10 bottom-10 rounded-full" style={{ background: color }} />
 					<PointingPhoto ref={photoRef} pose={sideBySide ? pose : 'idle'} />
 				</div>
 
-				<div className="md:col-start-2 md:row-start-1">
+				<div className="md:col-start-2 md:row-start-1 xl:col-span-2">
 					<p className="mb-2 animate-slide-in-up font-cinzel text-sm tracking-widest text-gold">{t('landing:role')}</p>
-					<h2 className="headline mb-3 animate-slide-in-up font-cinzel text-5xl font-bold leading-tight">{t('landing:headline')}</h2>
-					<p className="mb-4 animate-slide-in-up text-muted">{t('landing:subheadline')}</p>
-					<ul className="flex flex-wrap gap-2 text-xs text-ink">
+					<h2 className="headline mb-3 animate-slide-in-up font-cinzel text-4xl font-bold leading-tight sm:text-5xl">{t('landing:headline')}</h2>
+					<p className="mb-3 max-w-2xl animate-slide-in-up text-muted">{t('landing:subheadline')}</p>
+					<ul className="hidden flex-wrap gap-2 text-xs text-ink sm:flex">
 						{STACK.map((name, index) => (
 							<li key={name} className="animate-slide-in-up border border-line px-2 py-1" style={{ animationDelay: `${150 + index * 80}ms` }}>{name}</li>
 						))}
@@ -116,8 +116,8 @@ export function Landing() {
 					</div>
 				</div>
 
-				<div aria-hidden="true" className="hidden aspect-square xl:col-start-3 xl:row-start-2 xl:block">
-					<Emblem name={sigil} color={color} />
+				<div aria-hidden="true" className="hidden aspect-[4/5] xl:col-start-3 xl:row-start-2 xl:block">
+					<Portal summon={summon} color={color} />
 				</div>
 			</div>
 

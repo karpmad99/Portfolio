@@ -3,14 +3,17 @@ import { WindowLayout } from './layout/WindowLayout.styled';
 import { getLanguage, setLanguage, t } from '@shared/i18n';
 import { Routes, Route } from 'react-router-dom';
 import { Brand } from './components/Brand';
+import { useScrollToTop } from './hooks/useScrollToTop';
 import { Landing } from './pages/Landing';
-import { Bannerlord } from './pages/Bannerlord';
+import { Modding } from './pages/Modding';
 import { Projects } from './pages/Projects';
 import { About } from './pages/About';
 
 export function App() {
 	// Stan w React wymusza ponowne renderowanie po zmianie języka.
 	const [language, setLanguageState] = React.useState(getLanguage());
+
+	useScrollToTop();
 
 	const changeLanguage = (next: 'pl' | 'en') => {
 		setLanguage(next);
@@ -52,7 +55,7 @@ export function App() {
 
 			<Routes>
 				<Route path="/" element={<Landing />} />
-				<Route path="/bannerlord" element={<Bannerlord />} />
+				<Route path="/bannerlord" element={<Modding />} />
 				<Route path="/projects" element={<Projects />} />
 				<Route path="/about" element={<About />} />
 			</Routes>
