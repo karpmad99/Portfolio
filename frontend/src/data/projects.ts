@@ -6,10 +6,13 @@ export interface Project {
 	tech: string[];
 	status: Localized;
 	links: { label: string; href: string }[];
+	/** Projekt poboczny: mniej istotny i daleki od ukończenia. */
+	side?: boolean;
 }
 
 const same = (text: string): Localized => ({ pl: text, en: text });
 const WIP: Localized = { pl: 'W trakcie prac', en: 'In progress' };
+const PAUSED: Localized = { pl: 'Wstrzymany', en: 'On hold' };
 
 export const PROJECTS: Project[] = [
 	{
@@ -65,7 +68,8 @@ export const PROJECTS: Project[] = [
 			en: 'Browser RPG with a character sheet, shop, adventures, quests and a bestiary.',
 		},
 		tech: ['React', 'JavaScript', 'Express', 'Tailwind'],
-		status: WIP,
+		status: PAUSED,
+		side: true,
 		links: [],
 	},
 	{
@@ -75,7 +79,8 @@ export const PROJECTS: Project[] = [
 			en: 'Guessing games for fans of the Gothic series, with user accounts.',
 		},
 		tech: ['Python', 'JavaScript', 'MySQL'],
-		status: WIP,
+		status: PAUSED,
+		side: true,
 		links: [],
 	},
 	{
@@ -85,7 +90,11 @@ export const PROJECTS: Project[] = [
 			en: 'Platform game with ten levels and graphics generated in code.',
 		},
 		tech: ['TypeScript', 'Phaser 3', 'Vite'],
-		status: WIP,
+		status: PAUSED,
+		side: true,
 		links: [],
 	},
 ];
+
+export const MAIN_PROJECTS = PROJECTS.filter((project) => !project.side);
+export const SIDE_PROJECTS = PROJECTS.filter((project) => project.side);

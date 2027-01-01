@@ -83,15 +83,55 @@ html, body, #root {
 
 
 
-/* --- Efekty strony głównej i kart --- */
-.tilt {
-  --x: 50%;
-  --y: 50%;
-  position: relative;
-  overflow: hidden;
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 150ms ease-out, border-color 250ms, box-shadow 250ms;
+/* --- Motyw RPG: pergamin za dnia, kamień i żar w nocy --- */
+:root { --bg: 238 229 209; --panel: 248 242 228; --line: 176 150 104; --ink: 45 34 22; --muted: 104 88 66; --gold: 138 94 20; }
+.dark { --bg: 18 14 11; --panel: 31 25 18; --line: 92 74 46; --ink: 236 225 200; --muted: 172 156 128; --gold: 217 166 78; }
+
+.stage { background-image: radial-gradient(900px 500px at 50% 115%, rgb(190 90 20 / 0.18), transparent 70%); }
+
+.headline {
+  background: linear-gradient(100deg, rgb(var(--ink)) 35%, rgb(var(--gold)) 50%, rgb(var(--ink)) 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .headline { animation: shine 7s linear infinite; }
+}
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* Zakładka: złote narożniki i przesuwający się błysk */
+.quest { --corner: 10px; position: relative; overflow: hidden; transition: border-color 250ms, box-shadow 250ms, transform 250ms; }
+.quest::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  --c: rgb(var(--gold)) 0 2px, transparent 2px;
+  background:
+    linear-gradient(to bottom, var(--c)) top left / var(--corner) 100% no-repeat,
+    linear-gradient(to right, var(--c)) top left / var(--corner) 100% no-repeat,
+    linear-gradient(to top, var(--c)) bottom right / var(--corner) 100% no-repeat,
+    linear-gradient(to left, var(--c)) bottom right / var(--corner) 100% no-repeat;
+  opacity: 0.6;
+  transition: opacity 250ms;
+}
+.quest::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 600ms ease-out;
+}
+.quest:hover, .quest:focus-visible { border-color: var(--accent); box-shadow: 0 0 30px -8px var(--accent), inset 0 0 40px -25px var(--accent); transform: translateX(8px); }
+.quest:hover::before, .quest:focus-visible::before { opacity: 1; }
+.quest:hover::after, .quest:focus-visible::after { transform: translateX(100%); }
+
+/* Karty i panele: poświata pochodni pod kursorem */
+.tilt { --x: 50%; --y: 50%; position: relative; overflow: hidden; transition: border-color 250ms, box-shadow 250ms; }
 .tilt::before {
   content: "";
   position: absolute;
@@ -99,76 +139,46 @@ html, body, #root {
   pointer-events: none;
   opacity: 0;
   transition: opacity 250ms;
-  background: radial-gradient(260px circle at var(--x) var(--y), color-mix(in srgb, var(--accent, #818cf8) 28%, transparent), transparent 70%);
+  background: radial-gradient(280px circle at var(--x) var(--y), color-mix(in srgb, var(--accent, #d9a441) 22%, transparent), transparent 70%);
 }
-.tilt:hover, .tilt:focus-visible {
-  border-color: var(--accent, #818cf8);
-  box-shadow: 0 0 35px -8px var(--accent, #818cf8);
-}
-.tilt:hover::before, .tilt:focus-visible::before { opacity: 1; }
+.tilt:hover { border-color: var(--accent, #d9a441); }
+.tilt:hover::before { opacity: 1; }
 
-.chip { transition: color 200ms, border-color 200ms, box-shadow 200ms, transform 200ms; }
-.chip:hover, .chip:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 0 0 24px -6px var(--accent);
-  transform: translateY(-2px);
-}
+.chip { transition: border-color 200ms, box-shadow 200ms, transform 200ms; }
+.chip:hover, .chip:focus-visible { border-color: var(--accent); box-shadow: 0 0 24px -6px var(--accent); transform: translateY(-2px); }
 
-.headline {
-  background: linear-gradient(100deg, #fff 20%, #a5b4fc 40%, #e879f9 55%, #fff 75%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-html:not(.dark) .headline { background-image: linear-gradient(100deg, #171717 20%, #4f46e5 40%, #c026d3 55%, #171717 75%); }
-.photo-halo { filter: blur(80px); opacity: 0.4; transition: background 400ms; }
-.photo-fade {
-  mask-image: linear-gradient(to bottom, #000 72%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect;
-}
+.photo-halo { filter: blur(90px); opacity: 0.35; transition: background 400ms; }
+.ground-shadow { border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent); }
 
+.sigil-draw { stroke-dasharray: 1; animation: thread-draw 900ms ease-out both; }
+.rune-ring { transform-origin: center; animation: turn 40s linear infinite; }
 .thread-draw { stroke-dasharray: 1; animation: thread-draw 350ms ease-out both; }
-.thread-pulse { stroke-dasharray: 0.08 0.92; animation: thread-pulse 900ms linear infinite; }
+.thread-pulse { stroke-dasharray: 0.02 0.14; animation: thread-pulse 900ms linear infinite; }
 .thread-spark { animation: thread-spark 700ms ease-in-out infinite alternate; }
-
 @keyframes thread-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes thread-pulse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes thread-spark { from { opacity: 0.4; } to { opacity: 1; } }
 
-@media (prefers-reduced-motion: no-preference) {
-  .headline { animation: shine 6s linear infinite; }
-}
-@keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .tilt { transform: none; }
-  .thread-draw, .thread-pulse, .thread-spark { animation: none; }
-}
-
-/* --- Panele, pojawianie się i demo Bannerlorda --- */
-.tilt-flat { transform: none; }
-.reveal { opacity: 0; transform: translateY(40px) scale(0.98); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+/* --- Pojawianie się i demo Bannerlorda --- */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 600ms ease-out, transform 600ms ease-out; }
 .reveal-on { opacity: 1; transform: none; }
-
 .wave { display: flex; align-items: center; gap: 3px; height: 32px; }
-.wave span { width: 3px; height: 4px; border-radius: 2px; background: #34d399; }
+.wave span { width: 3px; height: 4px; border-radius: 2px; background: rgb(var(--gold)); }
 .wave-on span { animation: wave 600ms ease-in-out infinite alternate; }
 @keyframes wave { to { height: 30px; } }
-
 .caret { animation: thread-spark 500ms steps(2) infinite alternate; }
-.keycap { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; border: 1px solid #fbbf24; box-shadow: 0 4px 0 #b45309; font-weight: 800; }
+.keycap { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.25rem; border: 1px solid rgb(var(--gold)); box-shadow: 0 4px 0 rgb(var(--line)); font-weight: 800; }
 .codex::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px); }
 .codex[open] { animation: codex-open 300ms ease-out; }
 @keyframes codex-open { from { opacity: 0; transform: perspective(900px) rotateX(-25deg) scale(0.9); } }
-
-.portal { width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: conic-gradient(#22d3ee, transparent, #818cf8, transparent, #22d3ee); animation: spin 2s linear infinite; }
-
+.portal { width: 2.75rem; height: 2.75rem; border-radius: 9999px; background: conic-gradient(#d9a441, transparent, #e0662f, transparent, #d9a441); animation: turn 2s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
 .marquee { overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .wave-on span, .caret, .codex[open], .portal, .marquee-track { animation: none; }
+  .quest, .quest::after { transition: none; }
+  .sigil-draw, .rune-ring, .thread-draw, .thread-pulse, .thread-spark, .wave-on span, .caret, .codex[open], .portal, .marquee-track { animation: none; }
 }

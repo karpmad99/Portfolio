@@ -2,22 +2,23 @@ import React from 'react';
 import { getLanguage, t } from '@shared/i18n';
 import { HomeSections } from '../components/HomeSections';
 import { NavCard } from '../components/NavCard';
-import { ParticleCanvas } from '../components/ParticleCanvas';
+import { Embers } from '../components/Embers';
+import { Sigil, type SigilName } from '../components/Sigil';
 import { PointingPhoto, POSES, type Pose } from '../components/PointingPhoto';
 import { Thread } from '../components/Thread';
 import { PROFILE } from '../data/profile';
-import type { Point } from '../effects/sampleShape';
+import type { Point } from '../components/Thread';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 
 type Scene = 'idle' | 'projects' | 'bannerlord' | 'about' | 'github' | 'cv';
 
-const SCENES: Record<Scene, { shape: string; color: string; pose: Pose }> = {
-	idle: { shape: 'KM', color: '#818cf8', pose: 'idle' },
-	projects: { shape: '{ }', color: '#22d3ee', pose: 'projects' },
-	bannerlord: { shape: '⚔', color: '#fb923c', pose: 'about' },
-	about: { shape: 'AI', color: '#e879f9', pose: 'contact' },
-	github: { shape: '@', color: '#34d399', pose: 'idle' },
-	cv: { shape: 'CV', color: '#fbbf24', pose: 'idle' },
+const SCENES: Record<Scene, { sigil: SigilName; color: string; pose: Pose }> = {
+	idle: { sigil: 'crest', color: '#d9a441', pose: 'idle' },
+	projects: { sigil: 'scroll', color: '#e8bd62', pose: 'up' },
+	bannerlord: { sigil: 'swords', color: '#e0662f', pose: 'mid' },
+	about: { sigil: 'book', color: '#8fb573', pose: 'down' },
+	github: { sigil: 'raven', color: '#9db4c8', pose: 'idle' },
+	cv: { sigil: 'letter', color: '#d9a441', pose: 'idle' },
 };
 
 const STACK = ['React', 'TypeScript', 'Supabase', 'Tailwind', 'AI'];
@@ -37,15 +38,13 @@ function useTour(enabled: boolean): Scene {
 export function Landing() {
 	const [hovered, setHovered] = React.useState<{ scene: Scene; card?: HTMLElement } | null>(null);
 	const photoRef = React.useRef<HTMLDivElement>(null);
-	const stageRef = React.useRef<HTMLDivElement>(null);
 	const touch = useMediaQuery('(hover: none)');
 	const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-	// Nić potrzebuje zdjęcia obok zakładek, a kształt z cząsteczek osobnej kolumny.
+	// Nić potrzebuje zdjęcia obok zakładek.
 	const sideBySide = useMediaQuery('(min-width: 768px)');
-	const hasStage = useMediaQuery('(min-width: 1280px)');
 	const touring = useTour(touch && !reducedMotion);
 	const scene = hovered?.scene ?? touring;
-	const { shape, color, pose } = SCENES[scene];
+	const { sigil, color, pose } = SCENES[scene];
 
 	const thread = ((): { from: Point; to: Point } | null => {
 		const tip = POSES[pose].tip;
@@ -67,7 +66,6 @@ export function Landing() {
 			label={t(`landing:btn_${name}`)}
 			hint={t(`landing:hint_${name}`)}
 			color={SCENES[name].color}
-			active={scene === name}
 			onActivate={activate(name)}
 			onDeactivate={deactivate}
 		/>
@@ -78,12 +76,12 @@ export function Landing() {
 		onFocus: () => setHovered({ scene: name }),
 		onBlur: deactivate,
 		style: { '--accent': SCENES[name].color } as React.CSSProperties,
-		className: 'chip rounded-full border border-black/15 dark:border-white/15 px-5 py-2 text-sm font-semibold text-neutral-700 dark:text-neutral-200',
+		className: 'chip border border-line bg-panel px-5 py-2 font-cinzel text-sm font-semibold text-ink',
 	});
 
 	return (
 		<main className="relative">
-			<ParticleCanvas text={hasStage ? shape : ''} color={color} stageRef={stageRef} />
+			<Embers color={color} />
 			{thread && <Thread {...thread} color={color} />}
 
 			<div className="relative z-10 grid min-h-[calc(100vh-8rem)] content-center items-center gap-8 py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
@@ -93,12 +91,12 @@ export function Landing() {
 				</div>
 
 				<section>
-					<p className="mb-2 animate-slide-in-up font-mono text-sm text-brand-600 dark:text-brand-300">{t('landing:role')}</p>
-					<h2 className="headline mb-3 animate-slide-in-up text-5xl font-extrabold leading-tight">{t('landing:headline')}</h2>
-					<p className="mb-4 animate-slide-in-up text-neutral-600 dark:text-neutral-400">{t('landing:subheadline')}</p>
-					<ul className="mb-8 flex flex-wrap gap-2 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+					<p className="mb-2 animate-slide-in-up font-cinzel text-sm tracking-widest text-gold">{t('landing:role')}</p>
+					<h2 className="headline mb-3 animate-slide-in-up font-cinzel text-5xl font-bold leading-tight">{t('landing:headline')}</h2>
+					<p className="mb-4 animate-slide-in-up text-muted">{t('landing:subheadline')}</p>
+					<ul className="mb-8 flex flex-wrap gap-2 text-xs text-ink">
 						{STACK.map((name, index) => (
-							<li key={name} className="animate-slide-in-up rounded-md border border-black/10 dark:border-white/10 px-2 py-1" style={{ animationDelay: `${150 + index * 80}ms` }}>{name}</li>
+							<li key={name} className="animate-slide-in-up border border-line px-2 py-1" style={{ animationDelay: `${150 + index * 80}ms` }}>{name}</li>
 						))}
 					</ul>
 
@@ -116,7 +114,9 @@ export function Landing() {
 					</div>
 				</section>
 
-				<div ref={stageRef} aria-hidden="true" className="hidden aspect-square xl:block" />
+				<div aria-hidden="true" className="hidden aspect-square xl:block">
+					<Sigil name={sigil} color={color} />
+				</div>
 			</div>
 
 			<HomeSections />

@@ -18,20 +18,20 @@ export function App() {
 
 	return (
 		<WindowLayout>
-			<header className="flex items-center justify-between border-b border-gray-200 pb-4 dark:border-white/10">
-				<h1 className="text-2xl font-bold tracking-tight">
+			<header className="flex items-center justify-between border-b border-line pb-4">
+				<h1 className="whitespace-nowrap font-cinzel text-xl font-bold tracking-wide sm:text-2xl">
 					<Link
 						to="/"
-						className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent focus:outline-none"
+						className="text-gold"
 						aria-label={t('common:title')}
 					>
 						{t('common:title')}
 					</Link>
 				</h1>
 				<div className="flex items-center gap-2">
-					<label className="text-sm text-gray-600">{t('common:language')}</label>
+					<label className="hidden text-sm text-muted sm:inline">{t('common:language')}</label>
 					<select
-						className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm dark:bg-neutral-800 dark:border-white/10"
+						className="border border-line bg-panel px-2 py-1 text-sm"
 						value={language}
 						onChange={(e) => changeLanguage(e.target.value as 'pl' | 'en')}
 						aria-label={t('common:language')}
@@ -42,7 +42,7 @@ export function App() {
 					<button
 						type="button"
 						aria-label="Toggle dark mode"
-						className="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-md border border-gray-300 bg-white text-gray-700 transition hover:bg-gray-50 dark:bg-neutral-800 dark:text-neutral-200 dark:border-white/10"
+						className="ml-2 inline-flex h-8 w-8 items-center justify-center border border-line bg-panel text-ink transition hover:border-gold"
 						onClick={() => {
 							const el = document.documentElement;
 							el.classList.toggle('dark');
@@ -61,6 +61,8 @@ export function App() {
 				<Route path="/projects" element={<Projects />} />
 				<Route path="/about" element={<About />} />
 			</Routes>
+
+			<footer className="relative border-t border-line pt-4 text-xs text-muted">{t('common:fan_art')}</footer>
 		</WindowLayout>
 	);
 }

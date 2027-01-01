@@ -2,7 +2,6 @@
   "title": "Moje Portfolio",
   "language": "Język",
   "welcome": "Witaj!",
-  "intro": "To jest baza projektu portfolio z React, Node i TypeScript."
+  "intro": "To jest baza projektu portfolio z React, Node i TypeScript.",
+  "fan_art": "Postać w pancerzu to fan art inspirowany grami RPG. Strona nie jest powiązana z ich twórcami ani wydawcami."
 }
-
-

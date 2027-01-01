@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Point } from '../effects/sampleShape';
+export interface Point { x: number; y: number }
 
 interface Props {
 	from: Point;

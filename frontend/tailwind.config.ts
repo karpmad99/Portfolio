@@ -47,6 +47,12 @@ export default {
 				'fade-out': 'fade-out 400ms ease-in both'
 			},
 			colors: {
+				bg: 'rgb(var(--bg) / <alpha-value>)',
+				panel: 'rgb(var(--panel) / <alpha-value>)',
+				line: 'rgb(var(--line) / <alpha-value>)',
+				ink: 'rgb(var(--ink) / <alpha-value>)',
+				muted: 'rgb(var(--muted) / <alpha-value>)',
+				gold: 'rgb(var(--gold) / <alpha-value>)',
 				brand: {
 					50: '#eef2ff',
 					100: '#e0e7ff',

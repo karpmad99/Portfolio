@@ -2,7 +2,6 @@
   "title": "My Portfolio",
   "language": "Language",
   "welcome": "Welcome!",
-  "intro": "This is a starter for a portfolio using React, Node, and TypeScript."
+  "intro": "This is a starter for a portfolio using React, Node, and TypeScript.",
+  "fan_art": "The armoured character is fan art inspired by RPG games. This site is not affiliated with their developers or publishers."
 }
-
-

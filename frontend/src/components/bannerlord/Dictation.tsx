@@ -37,9 +37,9 @@ export function Dictation() {
 	const status = phase === 'listening' ? DICTATION.listening : phase === 'working' ? DICTATION.working : phase === 'ready' ? DICTATION.send : null;
 
 	return (
-		<Panel color="#34d399" className="lg:col-span-2">
-			<h3 className="text-xl font-bold">{DICTATION.title[lang]}</h3>
-			<p className="mt-1 text-neutral-400">{DICTATION.text[lang]}</p>
+		<Panel color="#d9a441" className="lg:col-span-2">
+			<h3 className="font-cinzel text-xl font-bold">{DICTATION.title[lang]}</h3>
+			<p className="mt-1 text-muted">{DICTATION.text[lang]}</p>
 
 			<div className="mt-5 flex flex-wrap items-center gap-4">
 				<button
@@ -49,7 +49,7 @@ export function Dictation() {
 					onPointerLeave={stop}
 					onKeyDown={(event) => event.key === ' ' && !event.repeat && start()}
 					onKeyUp={(event) => event.key === ' ' && stop()}
-					className="select-none touch-none rounded-full border border-emerald-400/60 px-5 py-3 font-semibold text-emerald-300 active:bg-emerald-400/20"
+					className="select-none touch-none rounded-full border border-gold/60 px-5 py-3 font-semibold text-gold active:bg-gold/20"
 				>
 					🎙 {DICTATION.hold[lang]}
 				</button>
@@ -58,15 +58,15 @@ export function Dictation() {
 				</div>
 			</div>
 
-			<div aria-live="polite" className="mt-4 rounded-lg border border-white/10 bg-black/40 p-3 font-mono text-sm">
-				{phase === 'sent' && <p className="mb-2 animate-slide-in-up text-amber-200">Karol: {sample}</p>}
-				<p className="min-h-5 text-neutral-200">&gt; {phase === 'ready' ? typed : ''}<span className="caret">▌</span></p>
-				{status && <p className="mt-1 text-xs text-neutral-500">{status[lang]}</p>}
+			<div aria-live="polite" className="mt-4 rounded-lg border border-line bg-bg p-3 font-mono text-sm">
+				{phase === 'sent' && <p className="mb-2 animate-slide-in-up text-gold">Karol: {sample}</p>}
+				<p className="min-h-5 text-ink">&gt; {phase === 'ready' ? typed : ''}<span className="caret">▌</span></p>
+				{status && <p className="mt-1 text-xs text-muted">{status[lang]}</p>}
 			</div>
 
 			<ol className="mt-5 grid gap-2 text-xs sm:grid-cols-4">
 				{DICTATION.pipeline.map((item, index) => (
-					<li key={item.en} className={`rounded-lg border p-3 transition-colors ${index <= step ? 'border-emerald-400 bg-emerald-400/10' : 'border-white/10 text-neutral-400'}`}>
+					<li key={item.en} className={`rounded-lg border p-3 transition-colors ${index <= step ? 'border-gold bg-gold/10' : 'border-line text-muted'}`}>
 						{item[lang]}
 					</li>
 				))}

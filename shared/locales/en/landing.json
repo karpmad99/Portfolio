@@ -16,5 +16,11 @@
   "how": "How I work",
   "contact_title": "Let's talk",
   "contact_text": "The code is on GitHub and my contact details are in the CV.",
-  "scroll": "scroll"
+  "scroll": "scroll",
+  "main_projects": "Main projects",
+  "side_projects": "Side projects",
+  "side_hint": "Experiments and ideas I have put aside for now.",
+  "stack": "Technologies",
+  "interests": "Interests",
+  "interests_text": "RPG games (Gothic, The Witcher, Bannerlord) and modding."
 }

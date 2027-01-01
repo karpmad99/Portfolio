@@ -11,9 +11,9 @@ export function Bannerlord() {
 	return (
 		<main className="py-8">
 			<header className="max-w-3xl animate-slide-in-up">
-				<h2 className="headline text-4xl font-extrabold sm:text-5xl">{INTRO.title}</h2>
-				<p className="mt-4 text-lg text-neutral-600 dark:text-neutral-300">{INTRO.lead[lang]}</p>
-				<p className="mt-2 text-sm text-neutral-500">{INTRO.disclaimer[lang]}</p>
+				<h2 className="headline font-cinzel text-4xl font-bold sm:text-5xl">{INTRO.title}</h2>
+				<p className="mt-4 text-lg text-muted">{INTRO.lead[lang]}</p>
+				<p className="mt-2 text-sm text-muted">{INTRO.disclaimer[lang]}</p>
 			</header>
 
 			<div className="mt-8 grid gap-5 lg:grid-cols-2">

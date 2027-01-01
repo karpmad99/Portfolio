@@ -16,5 +16,11 @@
   "how": "Jak pracuję",
   "contact_title": "Porozmawiajmy",
   "contact_text": "Kod znajdziesz na GitHubie, a dane kontaktowe w CV.",
-  "scroll": "przewiń"
+  "scroll": "przewiń",
+  "main_projects": "Główne projekty",
+  "side_projects": "Projekty poboczne",
+  "side_hint": "Eksperymenty i pomysły, które na razie odłożyłem.",
+  "stack": "Technologie",
+  "interests": "Zainteresowania",
+  "interests_text": "Gry RPG (Gothic, Wiedźmin, Bannerlord) oraz modowanie."
 }

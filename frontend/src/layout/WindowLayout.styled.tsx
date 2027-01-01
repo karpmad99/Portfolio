@@ -7,7 +7,7 @@ type WindowLayoutProps = {
 
 export function WindowLayout({ children, className }: WindowLayoutProps) {
 	return (
-		<div className={`min-h-screen font-sans antialiased bg-gray-50 text-gray-900 dark:bg-neutral-950 dark:text-neutral-100 ${className ?? ''}`}>
+		<div className={`min-h-screen stage font-sans antialiased bg-bg text-ink ${className ?? ''}`}>
 			<div className="mx-auto max-w-7xl px-4 py-8">{children}</div>
 		</div>
 	);

@@ -28,26 +28,26 @@ export function Passage() {
 	const toggle = () => setQueue(waiting ? WAITING : joinQueue(WAITING, { id: 0, rank, isYou: true }));
 
 	return (
-		<Panel color="#22d3ee">
-			<h3 className="text-xl font-bold">{PASSAGE.title[lang]}</h3>
-			<p className="mt-1 text-neutral-400">{PASSAGE.text[lang]}</p>
+		<Panel color="#9db4c8">
+			<h3 className="font-cinzel text-xl font-bold">{PASSAGE.title[lang]}</h3>
+			<p className="mt-1 text-muted">{PASSAGE.text[lang]}</p>
 
 			<fieldset className="mt-4 flex flex-wrap items-center gap-2 text-sm" disabled={waiting}>
-				<legend className="mb-2 text-neutral-400">{PASSAGE.as[lang]}</legend>
+				<legend className="mb-2 text-muted">{PASSAGE.as[lang]}</legend>
 				{RANKS.map((name) => (
-					<button key={name} type="button" aria-pressed={rank === name} onClick={() => setRank(name)} className={`rounded-full border px-3 py-1 ${rank === name ? 'border-cyan-400 bg-cyan-400/15' : 'border-white/15 text-neutral-400'}`}>
+					<button key={name} type="button" aria-pressed={rank === name} onClick={() => setRank(name)} className={`rounded-full border px-3 py-1 ${rank === name ? 'border-gold bg-gold/15' : 'border-line text-muted'}`}>
 						{PASSAGE.ranks[name][lang]}
 					</button>
 				))}
 			</fieldset>
 
-			<button type="button" onClick={toggle} className="mt-4 rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-neutral-950">
+			<button type="button" onClick={toggle} className="mt-4 rounded-lg bg-gold px-4 py-2 font-semibold text-bg">
 				{waiting ? PASSAGE.leave[lang] : PASSAGE.join[lang]}
 			</button>
 
 			<ol aria-label={PASSAGE.queue[lang]} className="mt-4 flex min-h-12 flex-wrap items-center gap-2 text-xs">
 				{queue.map((traveller) => (
-					<li key={traveller.id} className={`animate-slide-in-right rounded-md border px-2 py-2 ${traveller.isYou ? 'border-cyan-300 bg-cyan-400/20 font-bold' : 'border-white/10 text-neutral-400'}`}>
+					<li key={traveller.id} className={`animate-slide-in-right rounded-md border px-2 py-2 ${traveller.isYou ? 'border-gold bg-gold/20 font-bold' : 'border-line text-muted'}`}>
 						{traveller.isYou ? PASSAGE.you[lang] : PASSAGE.ranks[traveller.rank][lang]}
 					</li>
 				))}

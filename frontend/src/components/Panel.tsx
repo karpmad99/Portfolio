@@ -8,7 +8,7 @@ export function Panel({ children, color, className = '' }: { children: React.Rea
 			onPointerMove={trackPointer}
 			onPointerLeave={resetPointer}
 			style={{ '--accent': color } as React.CSSProperties}
-			className={`tilt tilt-flat rounded-2xl border border-white/10 bg-neutral-900 p-6 text-neutral-100 ${className}`}
+			className={`tilt tilt-flat border border-line bg-panel p-6 text-ink ${className}`}
 		>
 			<div className="relative">{children}</div>
 		</div>
