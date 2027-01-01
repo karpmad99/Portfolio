@@ -3,7 +3,7 @@ import { getLanguage, t } from '@shared/i18n';
 import { HomeSections } from '../components/HomeSections';
 import { NavCard } from '../components/NavCard';
 import { Embers } from '../components/Embers';
-import { Sigil, type SigilName } from '../components/Sigil';
+import { PixelArt, type SpriteName } from '../components/PixelArt';
 import { PointingPhoto, POSES, type Pose } from '../components/PointingPhoto';
 import { Thread } from '../components/Thread';
 import { PROFILE } from '../data/profile';
@@ -12,17 +12,17 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 
 type Scene = 'idle' | 'projects' | 'bannerlord' | 'about' | 'github' | 'cv';
 
-const SCENES: Record<Scene, { sigil: SigilName; color: string; pose: Pose }> = {
-	idle: { sigil: 'crest', color: '#d9a441', pose: 'idle' },
-	projects: { sigil: 'scroll', color: '#e8bd62', pose: 'up' },
-	bannerlord: { sigil: 'swords', color: '#e0662f', pose: 'mid' },
-	about: { sigil: 'book', color: '#8fb573', pose: 'down' },
-	github: { sigil: 'raven', color: '#9db4c8', pose: 'idle' },
-	cv: { sigil: 'letter', color: '#d9a441', pose: 'idle' },
+const SCENES: Record<Scene, { sigil: SpriteName; color: string; pose: Pose }> = {
+	idle: { sigil: 'campfire', color: '#d9a441', pose: 'idle' },
+	about: { sigil: 'book', color: '#8fb573', pose: 'up' },
+	projects: { sigil: 'chest', color: '#e8bd62', pose: 'mid' },
+	bannerlord: { sigil: 'anvil', color: '#e0662f', pose: 'down' },
+	github: { sigil: 'owl', color: '#9db4c8', pose: 'idle' },
+	cv: { sigil: 'scroll', color: '#d9a441', pose: 'idle' },
 };
 
 const STACK = ['React', 'TypeScript', 'Supabase', 'Tailwind', 'AI'];
-const TOUR: Scene[] = ['idle', 'projects', 'bannerlord', 'about'];
+const TOUR: Scene[] = ['idle', 'about', 'projects', 'bannerlord'];
 
 /** Na ekranach dotykowych nie ma najechania, więc sceny zmieniają się same. */
 function useTour(enabled: boolean): Scene {
@@ -84,26 +84,28 @@ export function Landing() {
 			<Embers color={color} />
 			{thread && <Thread {...thread} color={color} />}
 
-			<div className="relative z-10 grid min-h-[calc(100vh-8rem)] content-center items-center gap-8 py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
-				<div className="relative animate-fade-in [@media(max-height:500px)]:self-start">
+			<div className="relative z-10 grid min-h-[calc(100vh-8rem)] content-center items-start gap-8 py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
+				<div className="relative animate-fade-in md:col-start-1 md:row-start-2">
 					<div aria-hidden="true" className="photo-halo absolute inset-x-6 top-10 bottom-10 rounded-full" style={{ background: color }} />
 					<PointingPhoto ref={photoRef} pose={pose} />
 				</div>
 
-				<section>
+				<div className="md:col-start-2 md:row-start-1">
 					<p className="mb-2 animate-slide-in-up font-cinzel text-sm tracking-widest text-gold">{t('landing:role')}</p>
 					<h2 className="headline mb-3 animate-slide-in-up font-cinzel text-5xl font-bold leading-tight">{t('landing:headline')}</h2>
 					<p className="mb-4 animate-slide-in-up text-muted">{t('landing:subheadline')}</p>
-					<ul className="mb-8 flex flex-wrap gap-2 text-xs text-ink">
+					<ul className="flex flex-wrap gap-2 text-xs text-ink">
 						{STACK.map((name, index) => (
 							<li key={name} className="animate-slide-in-up border border-line px-2 py-1" style={{ animationDelay: `${150 + index * 80}ms` }}>{name}</li>
 						))}
 					</ul>
+				</div>
 
+				<div className="md:col-start-2 md:row-start-2">
 					<nav className="grid gap-4">
-						{card('projects', '01', '/projects')}
-						{card('bannerlord', '02', '/bannerlord')}
-						{card('about', '03', '/about')}
+						{card('about', '01', '/about')}
+						{card('projects', '02', '/projects')}
+						{card('bannerlord', '03', '/bannerlord')}
 					</nav>
 
 					<div className="mt-6 flex flex-wrap gap-3">
@@ -112,10 +114,10 @@ export function Landing() {
 						)}
 						<a href={PROFILE.github} target="_blank" rel="noopener" {...extra('github')}>{t('landing:btn_github')} ↗</a>
 					</div>
-				</section>
+				</div>
 
-				<div aria-hidden="true" className="hidden aspect-square xl:block">
-					<Sigil name={sigil} color={color} />
+				<div aria-hidden="true" className="hidden aspect-square xl:col-start-3 xl:row-start-2 xl:block">
+					<PixelArt name={sigil} color={color} />
 				</div>
 			</div>
 

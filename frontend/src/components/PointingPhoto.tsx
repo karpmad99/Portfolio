@@ -12,7 +12,7 @@ export type Pose = keyof typeof POSES;
 /** Wszystkie pozy leżą jedna na drugiej, więc zmiana jest natychmiastowa i bez mrugania. */
 export const PointingPhoto = React.forwardRef<HTMLDivElement, { pose: Pose }>(function PointingPhoto({ pose }, ref) {
 	return (
-		<div ref={ref} className="relative mx-auto aspect-[3/4] w-[min(100%,26rem,max(12rem,36vh))] md:w-[min(100%,28rem,max(12rem,60vh))]">
+		<div ref={ref} className="relative mx-auto aspect-[3/4] w-[min(100%,26rem,max(12rem,36vh))] md:w-[min(100%,23.5rem,max(12rem,60vh))]">
 			<div aria-hidden="true" className="ground-shadow absolute inset-x-[12%] bottom-0 h-[7%]" />
 			{(Object.keys(POSES) as Pose[]).map((name) => (
 				<img

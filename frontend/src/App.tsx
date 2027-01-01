@@ -1,7 +1,8 @@
 import React from 'react';
 import { WindowLayout } from './layout/WindowLayout.styled';
 import { getLanguage, setLanguage, t } from '@shared/i18n';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
+import { Brand } from './components/Brand';
 import { Landing } from './pages/Landing';
 import { Bannerlord } from './pages/Bannerlord';
 import { Projects } from './pages/Projects';
@@ -20,13 +21,7 @@ export function App() {
 		<WindowLayout>
 			<header className="flex items-center justify-between border-b border-line pb-4">
 				<h1 className="whitespace-nowrap font-cinzel text-xl font-bold tracking-wide sm:text-2xl">
-					<Link
-						to="/"
-						className="text-gold"
-						aria-label={t('common:title')}
-					>
-						{t('common:title')}
-					</Link>
+					<Brand title={t('common:title')} />
 				</h1>
 				<div className="flex items-center gap-2">
 					<label className="hidden text-sm text-muted sm:inline">{t('common:language')}</label>

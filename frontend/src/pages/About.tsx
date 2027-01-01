@@ -1,6 +1,8 @@
 import { getLanguage, t } from '@shared/i18n';
+import { Link } from 'react-router-dom';
 import { AI_INTRO, AI_RULES } from '../data/about';
 import { PROFILE } from '../data/profile';
+import { MAIN_PROJECTS } from '../data/projects';
 
 const STACK = ['React', 'TypeScript', 'Vite', 'Tailwind', 'Supabase', 'PostgreSQL', 'Vitest', 'Playwright', 'GitHub Actions', 'Capacitor', 'C# / .NET', 'Claude Code'];
 
@@ -31,6 +33,19 @@ export function About() {
 					<ul className="list-disc space-y-1 pl-5 marker:text-gold">
 						{AI_RULES.map((rule) => <li key={rule.en}>{rule[language]}</li>)}
 					</ul>
+				</section>
+				<section>
+					<h3 className={heading}>{t('landing:about_projects')}</h3>
+					<p className="mb-3">{t('landing:about_projects_text')}</p>
+					<ul className="mb-3 space-y-1">
+						{MAIN_PROJECTS.map((project) => (
+							<li key={project.name.en}>
+								<span className="font-semibold">{project.name[language]}</span>
+								<span className="text-muted"> · {project.status[language]}</span>
+							</li>
+						))}
+					</ul>
+					<Link to="/projects" className="font-semibold underline decoration-gold underline-offset-4">{t('landing:see_projects')} →</Link>
 				</section>
 				<section>
 					<h3 className={heading}>{t('landing:stack')}</h3>

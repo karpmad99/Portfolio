@@ -8,8 +8,8 @@
   "hint_projects": "Apps, websites and games",
   "hint_about": "How I work with AI",
   "role": "Frontend · React · TypeScript · Supabase",
-  "btn_bannerlord": "Bannerlord",
-  "hint_bannerlord": "Playable demo of my features",
+  "btn_bannerlord": "Modding",
+  "hint_bannerlord": "My Bannerlord mod",
   "btn_github": "GitHub",
   "featured": "Featured projects",
   "all_projects": "All projects",
@@ -22,5 +22,8 @@
   "side_hint": "Experiments and ideas I have put aside for now.",
   "stack": "Technologies",
   "interests": "Interests",
-  "interests_text": "RPG games (Gothic, The Witcher, Bannerlord) and modding."
+  "interests_text": "RPG games (Gothic, The Witcher, Bannerlord) and modding.",
+  "about_projects": "My projects",
+  "about_projects_text": "See the above in practice:",
+  "see_projects": "See all projects"
 }

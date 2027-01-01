@@ -150,8 +150,6 @@ html, body, #root {
 .photo-halo { filter: blur(90px); opacity: 0.35; transition: background 400ms; }
 .ground-shadow { border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent); }
 
-.sigil-draw { stroke-dasharray: 1; animation: thread-draw 900ms ease-out both; }
-.rune-ring { transform-origin: center; animation: turn 40s linear infinite; }
 .thread-draw { stroke-dasharray: 1; animation: thread-draw 350ms ease-out both; }
 .thread-pulse { stroke-dasharray: 0.02 0.14; animation: thread-pulse 900ms linear infinite; }
 .thread-spark { animation: thread-spark 700ms ease-in-out infinite alternate; }
@@ -180,5 +178,36 @@ html, body, #root {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .quest, .quest::after { transition: none; }
-  .sigil-draw, .rune-ring, .thread-draw, .thread-pulse, .thread-spark, .wave-on span, .caret, .codex[open], .portal, .marquee-track { animation: none; }
+  .pixel-bob, .pixel-frame, .thread-draw, .thread-pulse, .thread-spark, .wave-on span, .caret, .codex[open], .portal, .marquee-track { animation: none; }
+}
+
+/* --- Tytuł strony --- */
+.brand-letter { display: inline-block; }
+.brand-sword { clip-path: inset(0 100% 0 0); transition: clip-path 350ms ease-out; }
+.brand:hover .brand-sword, .brand:focus-visible .brand-sword { clip-path: inset(0 0 0 0); }
+.brand:hover .brand-letter, .brand:focus-visible .brand-letter { animation: forge 600ms ease-out both; }
+.brand-spark { position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 8px 2px #e0662f; opacity: 0; pointer-events: none; }
+.brand:hover .brand-spark, .brand:focus-visible .brand-spark { animation: spark 900ms ease-out infinite; }
+@keyframes forge {
+  40% { transform: translateY(-5px); color: #fff3c4; text-shadow: 0 0 6px #ffb347, 0 0 16px #e0662f; }
+  100% { transform: none; text-shadow: 0 0 10px rgb(224 102 47 / 0.6); }
+}
+@keyframes spark {
+  0% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(10px, -34px) scale(0.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-sword { transition: none; }
+  .brand:hover .brand-letter, .brand:focus-visible .brand-letter, .brand:hover .brand-spark, .brand:focus-visible .brand-spark { animation: none; }
+}
+
+/* --- Pixel art: klatki i kołysanie skokami, jak w starych grach --- */
+.pixel-frame { animation: flip 500ms steps(1) infinite; }
+.pixel-frame + .pixel-frame { animation-delay: -250ms; }
+.pixel-bob { animation: bob 1s steps(2) infinite alternate; }
+@keyframes flip { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes bob { to { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pixel-frame, .pixel-bob { animation: none; }
+  .pixel-frame + .pixel-frame { display: none; }
 }
