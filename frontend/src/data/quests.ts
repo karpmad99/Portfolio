@@ -1,3 +1,4 @@
+import type { Slide } from '../components/Carousel';
 import type { Localized } from './projects';
 
 const both = (pl: string, en: string): Localized => ({ pl, en });
@@ -9,6 +10,7 @@ export interface Quest {
 	summary: Localized;
 	/** Wpisy w dzienniku: co zrobiłem albo czego się nauczyłem. */
 	notes: Localized[];
+	images?: Slide[];
 	links: { label: Localized; href: string }[];
 }
 
@@ -61,6 +63,13 @@ export const QUESTS: Quest[] = [
 		id: 'historia-kolonii',
 		title: 'Historia Kolonii 3',
 		status: 'done',
+		images: [
+			{ src: '/images/historia-kolonii/1.webp', alt: both('Dwie postacie w bibliotece', 'Two characters in a library') },
+			{ src: '/images/historia-kolonii/2.webp', alt: both('Strażnicy przy tronie', 'Guards beside a throne') },
+			{ src: '/images/historia-kolonii/3.webp', alt: both('Trzech zbrojnych w uliczce przy pochodniach', 'Three armed men in a torch-lit alley') },
+			{ src: '/images/historia-kolonii/4.webp', alt: both('Dwóch mężczyzn przy beczkach w drewnianej chacie', 'Two men by barrels in a wooden hut') },
+			{ src: '/images/historia-kolonii/5.webp', alt: both('Zbiórka graczy na dziedzińcu', 'Players gathered in a courtyard') },
+		],
 		summary: both(
 			'Serwer do Gothica, nad którym dużo pracowałem w czasie studiów. W czasach, gdy platforma praktycznie umierała i 40 graczy to było dużo, zapełniliśmy wszystkie 255 miejsc.',
 			'A Gothic server I put a lot of work into during my studies. At a time when the platform was all but dying and 40 players counted as a lot, we filled all 255 slots.',

@@ -1,5 +1,6 @@
 import React from 'react';
 import { getLanguage } from '@shared/i18n';
+import { Carousel } from '../components/Carousel';
 import { JOURNAL, QUESTS } from '../data/quests';
 
 const STATUSES = ['active', 'done'] as const;
@@ -43,8 +44,9 @@ export function Modding() {
 				</nav>
 
 				{/* Klucz sprawia, że wpis pojawia się płynnie po zmianie zadania. */}
-				<article key={quest.id} aria-live="polite" className="animate-fade-in p-6 md:min-h-[26rem]">
+				<article key={quest.id} aria-live="polite" className="min-w-0 animate-fade-in p-4 sm:p-6 md:min-h-[26rem]">
 					<h3 className="border-b border-line pb-3 font-cinzel text-2xl font-bold">{quest.title}</h3>
+					{quest.images && <div className="mt-4"><Carousel slides={quest.images} /></div>}
 					<p className="mt-4 text-lg">{quest.summary[language]}</p>
 					<ul className="mt-4 space-y-3 text-muted">
 						{quest.notes.map((note) => (

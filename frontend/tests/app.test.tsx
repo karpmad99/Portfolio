@@ -37,6 +37,18 @@ describe('portfolio', () => {
 		expect(screen.getByText(/255 miejsc/)).toBeTruthy();
 	});
 
+	it('przewija karuzelę do następnego zdjęcia i zawija na końcu', () => {
+		open('/bannerlord');
+		fireEvent.click(screen.getByRole('button', { name: /Historia Kolonii 3/ }));
+		const current = () => screen.getByRole('button', { current: true, name: /\/5/ }).getAttribute('aria-label');
+
+		fireEvent.click(screen.getByRole('button', { name: 'Poprzednie zdjęcie' }));
+		expect(current()).toBe('5/5');
+
+		fireEvent.click(screen.getByRole('button', { name: 'Następne zdjęcie' }));
+		expect(current()).toBe('1/5');
+	});
+
 	it('przełącza teksty na angielski', () => {
 		open('/bannerlord');
 
